@@ -3,5 +3,9 @@ __pycache__/
 .DS_Store
 .venv/
 venv/
-# outputs of the scripts (the paper lives on Overleaf)
-overleaf/
+# LaTeX build files
+*.aux
+*.log
+*.bbl
+*.blg
+*.out

@@ -1,0 +1,52 @@
+% Part 1 (simulated pi0 -> gamma gamma): numbers quoted in the paper.
+% Written by code/part1_pion_analysis.py
+% AUTO-GENERATED: do not edit by hand
+\newcommand{\PiEvents}{10000}                                % simulated decays
+\newcommand{\PiEnergyMedian}{594}                            % median pion energy [MeV]
+\newcommand{\PiEnergyLow}{201}                               % 1st percentile [MeV]
+\newcommand{\PiEnergyHigh}{1388.2}                           % 99th percentile [GeV]
+\newcommand{\PiMass}{134.9800004}                            % weighted mean [MeV]
+\newcommand{\PiMassErr}{0.0000014}                           % its uncertainty [MeV]
+\newcommand{\PiMassErrEv}{1.4}                               % its uncertainty [eV]
+\newcommand{\PiMean}{134.97935}                              % arithmetic mean [MeV]
+\newcommand{\PiMeanErr}{0.00068}                             % its uncertainty [MeV]
+\newcommand{\PiMedian}{134.9800004}                          % median [MeV]
+\newcommand{\PiGaussCentre}{134.9800002}                     % Gaussian fit centre [MeV]
+\newcommand{\PiGaussCentreErr}{0.0000058}                    % its uncertainty [MeV]
+\newcommand{\PiGaussSigma}{175}                              % Gaussian fit sigma [eV]
+\newcommand{\PiGaussSigmaErr}{5}                             % its uncertainty [eV]
+\newcommand{\PiGaussChiNu}{10.15}                            % chi2/dof of the Gaussian fit
+\newcommand{\PiGaussDof}{47}                                 % its degrees of freedom
+\newcommand{\PiGaussP}{2\times10^{-72}}                      % p-value of the Gaussian fit (math mode)
+\newcommand{\PiLorCentre}{134.9800007}                       % Lorentzian fit centre [MeV]
+\newcommand{\PiLorCentreErr}{0.0000070}                      % its uncertainty [MeV]
+\newcommand{\PiLorGamma}{215}                                % Lorentzian fit FWHM [eV]
+\newcommand{\PiLorGammaErr}{13}                              % its uncertainty [eV]
+\newcommand{\PiLorChiNu}{17.52}                              % chi2/dof of the Lorentzian fit
+\newcommand{\PiLorDof}{47}                                   % its degrees of freedom
+\newcommand{\PiLorP}{2\times10^{-142}}                       % p-value of the Lorentzian fit (math mode)
+\newcommand{\PiGaussFWHM}{412}                               % FWHM of the Gaussian fit [eV]
+\newcommand{\PiRobustWidth}{173}                             % 1.4826 x median absolute deviation [eV]
+\newcommand{\PiSigmaMedian}{161}                             % median sigma_i [eV]
+\newcommand{\PiSigmaEnergy}{110}                             % median energy term [eV]
+\newcommand{\PiSigmaAngle}{92}                               % median angle term [eV]
+\newcommand{\PiSigmaMax}{19}                                 % largest sigma_i [MeV]
+\newcommand{\PiRerounds}{200}                                % re-roundings in the check
+\newcommand{\PiRerounRatio}{1.00}                            % median spread / sigma_i in the check
+\newcommand{\PiCut}{50}                                      % cut: sigma_i < CUT x median
+\newcommand{\PiNout}{32}                                     % events left out by the cut
+\newcommand{\PiOutAngle}{1.43}                               % largest opening angle among them [deg]
+\newcommand{\PiNfar}{132}                                    % events more than 1.5 keV from the mass
+\newcommand{\PiFarAngle}{12.7}                               % largest opening angle among them [deg]
+\newcommand{\PiFarFrac}{100}                                 % of them within 3 sigma_i [%]
+\newcommand{\PiFarthest}{6.8}                                % largest |m - m0| [MeV]
+\newcommand{\PiNsmall}{117}                                  % events with theta12 < 1 deg
+\newcommand{\PiSmallSigma}{2.3}                              % their median sigma_i [keV]
+\newcommand{\PiAllMass}{134.9800004}                         % weighted mean with no cut [MeV]
+\newcommand{\PiAllMassErr}{0.0000014}                        % its uncertainty [MeV]
+\newcommand{\PiScanShift}{0.0}                               % largest change of the mass over the cuts [eV]
+\newcommand{\PiNaiveShift}{13.8}                             % largest change from the naive 1-c [eV]
+\newcommand{\PiWidthRatio}{22}                               % observed width / natural width
+\newcommand{\PiWorldDiff}{3.2}                               % m0 - world average [keV]
+\newcommand{\PiWorldSigma}{6.4}                              % difference / combined uncertainty
+\newcommand{\PiInputDiff}{0.4}                               % |m0 - 134.98 MeV| [eV]

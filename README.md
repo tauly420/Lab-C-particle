@@ -46,6 +46,16 @@ Figures are written to `overleaf/figures/`, the numbers and tables quoted in the
 | `Electrons_loose_medium_tight.mat` | 881 586 ATLAS collision events with at least two electron candidates (MATLAB struct array `Electrons`). Per candidate: `el_pt` [MeV], `el_eta`, `el_phi` [rad], `el_charge`, and the identification flags `el_loose`, `el_medium`, `el_tight`. |
 | `README.md` | Format of the two data files. |
 
+### `overleaf/` (the paper)
+
+| File | Description |
+|---|---|
+| `main.tex` | The paper (REVTeX 4.2). Line 14 switches between the clean version (`\markchangesfalse`) and the one with the latest changes in red (`\markchangestrue`). |
+| `references.bib`, `higgsrefs.bst` | Bibliography (BibTeX) and its style, in the notation of the ATLAS Higgs-discovery paper. |
+| `figures/`, `generated/` | Figures and numbers written by the scripts in `code/`. |
+
+`LabC_report_v5_clean.pdf` is the compiled paper.
+
 ### `results/`
 
 Plain-text log (`part1_summary.txt`, `part2_summary.txt`) and fit results (`part2_results.json`) of the last run.
