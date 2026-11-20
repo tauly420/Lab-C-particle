@@ -5,8 +5,8 @@
     re-rounding check (200 times): spread / sigma_i median 0.996, 16-84% 0.954-1.037
 [4] weighted mean (32 events left out): 134.9800004 +- 0.0000014 MeV
     arithmetic mean 134.97935 +- 0.00068 MeV, median 134.9800004 MeV
-    Gaussian fit: centre 134.9800002 +- 0.0000058 MeV, sigma 174.8 +- 4.7 eV, chi2/dof 476.9/47
-    Lorentzian fit: centre 134.9800007 +- 0.0000070 MeV, Gamma 215.2 +- 12.9 eV, chi2/dof 823.5/47
+    Gaussian fit: centre 134.9800002 +- 0.0000058 MeV, sigma 174.8 +- 4.7 eV, chi2/dof 476.9/47, p = 10^-71.8
+    Lorentzian fit: centre 134.9800007 +- 0.0000070 MeV, Gamma 215.2 +- 12.9 eV, chi2/dof 823.5/47, p = 10^-141.7
 [5] robust width 1.4826 x MAD = 173 eV; natural width 7.81 eV (22 times smaller)
     9868 events within 1.5 keV of the peak, farthest 6.8 MeV
 [6] events more than 1.5 keV away: 132, opening angle below 12.71 deg (all events: median 46 deg)

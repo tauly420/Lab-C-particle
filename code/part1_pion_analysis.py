@@ -293,9 +293,11 @@ def main() -> None:
     log(f"[4] weighted mean ({(~keep).sum()} events left out): {m0 / 1e6:.7f} +- {m0_err / 1e6:.7f} MeV")
     log(f"    arithmetic mean {mean / 1e6:.5f} +- {mean_err / 1e6:.5f} MeV, median {median / 1e6:.7f} MeV")
     log(f"    Gaussian fit: centre {(m0 + gfit['par'][1]) / 1e6:.7f} +- {gfit['err'][1] / 1e6:.7f} MeV, "
-        f"sigma {gfit['par'][2]:.1f} +- {gfit['err'][2]:.1f} eV, chi2/dof {gfit['chi2']:.1f}/{gfit['dof']}")
+        f"sigma {gfit['par'][2]:.1f} +- {gfit['err'][2]:.1f} eV, chi2/dof {gfit['chi2']:.1f}/{gfit['dof']}, "
+        f"p = 10^{lt.fit_pvalue(gfit['chi2'], gfit['dof']):.1f}")
     log(f"    Lorentzian fit: centre {(m0 + lfit['par'][1]) / 1e6:.7f} +- {lfit['err'][1] / 1e6:.7f} MeV, "
-        f"Gamma {lfit['par'][2]:.1f} +- {lfit['err'][2]:.1f} eV, chi2/dof {lfit['chi2']:.1f}/{lfit['dof']}")
+        f"Gamma {lfit['par'][2]:.1f} +- {lfit['err'][2]:.1f} eV, chi2/dof {lfit['chi2']:.1f}/{lfit['dof']}, "
+        f"p = 10^{lt.fit_pvalue(lfit['chi2'], lfit['dof']):.1f}")
     log(f"[5] robust width 1.4826 x MAD = {robust:.0f} eV; natural width {lt.PION_WIDTH_EV} eV "
         f"({robust / lt.PION_WIDTH_EV:.0f} times smaller)")
     within = np.abs(dev) < 1500
@@ -353,12 +355,14 @@ def main() -> None:
     tex.add("PiGaussSigmaErr", lt.fmt(gfit["err"][2]), "its uncertainty [eV]")
     tex.add("PiGaussChiNu", lt.fmt(gfit["chi2"] / gfit["dof"], 2), "chi2/dof of the Gaussian fit")
     tex.add("PiGaussDof", gfit["dof"], "its degrees of freedom")
+    tex.add("PiGaussP", lt.fmt_pvalue(lt.fit_pvalue(gfit["chi2"], gfit["dof"])), "p-value of the Gaussian fit (math mode)")
     tex.add("PiLorCentre", lt.fmt((m0 + lfit["par"][1]) / 1e6, 7), "Lorentzian fit centre [MeV]")
     tex.add("PiLorCentreErr", lt.fmt(lfit["err"][1] / 1e6, 7), "its uncertainty [MeV]")
     tex.add("PiLorGamma", lt.fmt(lfit["par"][2]), "Lorentzian fit FWHM [eV]")
     tex.add("PiLorGammaErr", lt.fmt(lfit["err"][2]), "its uncertainty [eV]")
     tex.add("PiLorChiNu", lt.fmt(lfit["chi2"] / lfit["dof"], 2), "chi2/dof of the Lorentzian fit")
     tex.add("PiLorDof", lfit["dof"], "its degrees of freedom")
+    tex.add("PiLorP", lt.fmt_pvalue(lt.fit_pvalue(lfit["chi2"], lfit["dof"])), "p-value of the Lorentzian fit (math mode)")
     tex.add("PiGaussFWHM", lt.fmt(2.3548 * gfit["par"][2]), "FWHM of the Gaussian fit [eV]")
     tex.add("PiRobustWidth", lt.fmt(robust), "1.4826 x median absolute deviation [eV]")
     tex.add("PiSigmaMedian", lt.fmt(med_s), "median sigma_i [eV]")

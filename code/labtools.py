@@ -81,6 +81,27 @@ def fmt_pm(value: float, err: float, sig: int | None = None) -> tuple[str, str]:
     return fmt(value, d), fmt(err, d)
 
 
+def fit_pvalue(chi2: float, dof: int) -> float:
+    """p-value of a chi-square fit: the probability of a chi-square at least this large
+    for `dof` degrees of freedom if the model were correct. Returned as log10(p), so
+    that values far below 1e-308 can still be written out."""
+    from scipy.stats import chi2 as chi2_dist
+    return float(chi2_dist.logsf(chi2, dof) / math.log(10))
+
+
+def fmt_pvalue(log10p: float) -> str:
+    """p-value for LaTeX math mode: 0.14, 0.004, or 2\\times10^{-32}."""
+    if log10p >= -2:
+        return f"{10 ** log10p:.2f}"
+    if log10p >= -3:
+        return f"{10 ** log10p:.3f}"
+    exponent = int(math.floor(log10p))
+    mantissa = round(10 ** (log10p - exponent))
+    if mantissa >= 10:
+        mantissa, exponent = 1, exponent + 1
+    return f"10^{{{exponent}}}" if mantissa == 1 else f"{mantissa}\\times10^{{{exponent}}}"
+
+
 class TexMacros:
     """Collect \\newcommand definitions with a comment each and write them out."""
 
