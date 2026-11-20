@@ -1,0 +1,51 @@
+# Neutral-Pion Mass from Simulated π⁰ → γγ Decays and Observation of the J/ψ, Υ and Z Resonances in ATLAS Dielectron Data
+
+Lab C, School of Physics and Astronomy, Tel Aviv University.
+
+## Abstract
+
+This repository contains the data and the analysis code of a two-part particle-physics lab report.
+In Part 1 the neutral-pion mass is reconstructed from 10⁴ simulated π⁰ → γγ decays: the code computes the
+two-photon invariant mass of every event, propagates the rounding uncertainty of the stored values, combines
+the events into one mass, and compares the width of the peak with the natural width of the pion.
+In Part 2 the code builds every electron pair in 881 586 ATLAS proton–proton collision events, plots the
+invariant-mass spectrum, and fits the three peaks it finds (the J/ψ, the Υ states and the Z boson) with a
+Lorentzian on an exponential background, for three levels of electron identification.
+The scripts produce every figure, table and number of the paper.
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python code/run_all.py
+```
+
+Figures are written to `overleaf/figures/`, the numbers and tables quoted in the paper to
+`overleaf/generated/`, and a log of each run to `results/`.
+
+## Files
+
+### `code/`
+
+| Script | Description | Inputs | Outputs |
+|---|---|---|---|
+| `labtools.py` | Shared helpers: file paths, world-average (PDG 2024) values, number formatting, plot style, writer of the LaTeX number files. Not run on its own. | — | — |
+| `part1_decay_diagram.py` | Draws the geometry of one simulated decay: decay point, photon paths, detector plane and opening angle. | `data/Pions.txt` | `overleaf/figures/pion_geometry.pdf` (Fig. 1) |
+| `part1_pion_analysis.py` | Part 1. Reconstructs the γγ invariant mass of every event, propagates the six-digit rounding of the stored values to an uncertainty per event (checked by re-rounding 200 times), takes the weighted mean as the π⁰ mass, shows that leaving out nearly collinear photon pairs does not change it, and fits a Gaussian and a Lorentzian to the peak. | `data/Pions.txt` | `overleaf/figures/pion_peak.pdf`, `pion_collinear.pdf`, `pion_fits.pdf` (Figs. 2, 3, 6); `overleaf/generated/part1_numbers.tex` (Tables I–II and all Part-1 numbers); `results/part1_summary.txt` |
+| `part2_dielectron_analysis.py` | Part 2. Reads the electron candidates, builds every pair in each event, computes the pair mass, plots the spectrum, and fits each peak in two steps (exponential background on the sidebands, then a Lorentzian on top). Computes the significance of each peak, a systematic uncertainty from varying the fit choices, and the difference from the world-average masses in standard deviations. | `data/Electrons_loose_medium_tight.mat` | `overleaf/figures/atlas_mee_spectrum.pdf`, `atlas_fits_tight.pdf`, `atlas_fits_medium.pdf`, `atlas_fits_loose.pdf` (Figs. 4, 5, 7, 8); `overleaf/generated/part2_numbers.tex`, `part2_table_{tight,medium,loose}.tex` (Tables III–VI); `results/part2_summary.txt`, `results/part2_results.json` |
+| `run_all.py` | Runs the three scripts above in order. | as above | as above |
+
+### `data/`
+
+| File | Description |
+|---|---|
+| `Pions.txt` | 10 000 simulated π⁰ → γγ decays, one per line, `;`-separated, six significant digits: `Z [cm]; x1; y1; x2; y2 [cm]; E1; E2 [eV]`. |
+| `Electrons_loose_medium_tight.mat` | 881 586 ATLAS collision events with at least two electron candidates (MATLAB struct array `Electrons`). Per candidate: `el_pt` [MeV], `el_eta`, `el_phi` [rad], `el_charge`, and the identification flags `el_loose`, `el_medium`, `el_tight`. |
+| `README.md` | Format of the two data files. |
+
+### `results/`
+
+Plain-text log (`part1_summary.txt`, `part2_summary.txt`) and fit results (`part2_results.json`) of the last run.

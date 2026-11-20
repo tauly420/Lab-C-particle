@@ -1,0 +1,23 @@
+[1] 881586 events, 2160299 electron candidates (between 2 and 11 per event)
+    pT from 0.03 to 841 GeV, |eta| < 2.56
+    electrons passing Loose / Medium / Tight: 2160299 / 816137 / 409048
+[2-3] 1822337 pairs, 1022765 of opposite charge
+      Loose : 1022765 opposite-charge, 799572 same-charge pairs
+      Medium: 159866 opposite-charge, 55932 same-charge pairs
+      Tight : 42596 opposite-charge, 8375 same-charge pairs
+[5] Tight  Jpsi    : m0 = 3.0759 +- 0.0049 GeV, Gamma = 0.234 +- 0.014 GeV, N = 2291 +- 88, chi2/dof = 21/15 (errors x 1.18), sidebands chi2/dof = 33/27, significance = 63.2 sigma
+[5] Tight  Upsilon : m0 = 9.5726 +- 0.0753 GeV, Gamma = 1.088 +- 0.220 GeV, N = 619 +- 85, chi2/dof = 54/24 (errors x 1.51), sidebands chi2/dof = 20/26, significance = 19.8 sigma
+[5] Tight  Z       : m0 = 89.9877 +- 0.1014 GeV, Gamma = 6.260 +- 0.308 GeV, N = 23528 +- 735, chi2/dof = 207/21 (errors x 3.14), sidebands chi2/dof = 93/46, significance = 306.1 sigma
+[5] Medium Jpsi    : m0 = 3.0771 +- 0.0046 GeV, Gamma = 0.233 +- 0.014 GeV, N = 2940 +- 115, chi2/dof = 16/15 (errors x 1.02), sidebands chi2/dof = 24/27, significance = 45.8 sigma
+[5] Medium Upsilon : m0 = 9.5468 +- 0.0760 GeV, Gamma = 1.110 +- 0.229 GeV, N = 944 +- 134, chi2/dof = 42/24 (errors x 1.32), sidebands chi2/dof = 25/26, significance = 15.4 sigma
+[5] Medium Z       : m0 = 89.8347 +- 0.1066 GeV, Gamma = 6.350 +- 0.325 GeV, N = 29954 +- 978, chi2/dof = 272/21 (errors x 3.60), sidebands chi2/dof = 60/46, significance = 307.5 sigma
+[5] Loose  Jpsi    : m0 = 3.0724 +- 0.0159 GeV, Gamma = 0.144 +- 0.045 GeV, N = 1656 +- 367, chi2/dof = 45/15 (errors x 1.73), sidebands chi2/dof = 33/27, significance = 11.7 sigma
+[5] Loose  Upsilon : m0 = 9.4378 +- 0.2106 GeV, Gamma = 1.170 +- 0.657 GeV, N = 1454 +- 575, chi2/dof = 42/24 (errors x 1.32), sidebands chi2/dof = 33/26, significance = 5.4 sigma
+[5] Loose  Z       : m0 = 89.8042 +- 0.1052 GeV, Gamma = 6.511 +- 0.331 GeV, N = 35470 +- 1176, chi2/dof = 228/21 (errors x 3.29), sidebands chi2/dof = 41/46, significance = 211.5 sigma
+[6] Jpsi     m0    systematics [GeV]: sidebands 0.0002, fit range 0.0053, binning 0.0014 -> total 0.0055
+[6] Jpsi     gamma systematics [GeV]: sidebands 0.0016, fit range 0.0178, binning 0.0068 -> total 0.0191
+[6] Upsilon  m0    systematics [GeV]: sidebands 0.0033, fit range 0.0185, binning 0.0178 -> total 0.0259
+[6] Upsilon  gamma systematics [GeV]: sidebands 0.0093, fit range 0.3100, binning 0.0524 -> total 0.3146
+[6] Z        m0    systematics [GeV]: sidebands 0.0018, fit range 0.2027, binning 0.0045 -> total 0.2027
+[6] Z        gamma systematics [GeV]: sidebands 0.0218, fit range 0.6127, binning 0.0236 -> total 0.6136
+[7] psi(2S) region (3.5, 3.85): 279 pairs observed, 276 expected from the J/psi fit -> excess 3 +- 17 (0.2 sigma)
