@@ -631,6 +631,7 @@ def plot_eta(scan: list[dict]) -> None:
     ax.set_xlim(0, 2.5)
     ax.set_xlabel(r"larger $|\eta|$ of the two electrons")
     ax.set_ylabel(r"$m_Z$ relative to the world average [%]")
+    ax.set_title(r"$Z$ mass vs. $|\eta|$ of the electrons", pad=14)      # above the names of the regions
     lt.save_figure(fig, "z_mass_eta")
 
 

@@ -56,6 +56,7 @@ def main() -> None:
     ax.set_ylim(0, R_MAX)
     ax.set_xlabel("distance along the beam $z$ [m]")
     ax.set_ylabel("distance from the beam [m]")
+    ax.set_title("Regions of the ATLAS electromagnetic calorimeter", pad=14)      # above the values of eta
     ax.tick_params(top=False, right=False)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
