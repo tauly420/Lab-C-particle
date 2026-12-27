@@ -13,20 +13,7 @@ invariant-mass spectrum, and fits the three peaks it finds (the J/ψ, the Υ sta
 relativistic Breit–Wigner on an exponential background, for three levels of electron identification.
 The scripts produce the results, tables of results and data figures of the paper.
 
-## How to run
-
-```bash
-pip install -r requirements.txt
-```
-
-```bash
-python code/run_all.py
-```
-
-Figures are written to `overleaf/figures/`, the numbers and tables quoted in the paper to
-`overleaf/generated/`, and a log of each run to `results/`.
-
-## Files
+## File descriptions
 
 ### `code/`
 
@@ -51,12 +38,40 @@ Figures are written to `overleaf/figures/`, the numbers and tables quoted in the
 
 | File | Description |
 |---|---|
-| `main.tex` | The paper (REVTeX 4.2). The `\markchanges…` line near the top switches between the clean version (`\markchangesfalse`) and the one with the latest changes in red (`\markchangestrue`). |
+| `main.tex` | The paper (REVTeX 4.2). The `\markchanges…` line near the top switches between the clean version (`\markchangesfalse`) and the one with the latest changes in red (`\markchangestrue`). Fig. 1 (the decay diagrams) is drawn inside this file with TikZ, so it appears when the paper is compiled. |
 | `references.bib`, `higgsrefs.bst` | Bibliography (BibTeX) and its style, in the notation of the ATLAS Higgs-discovery paper. |
 | `figures/`, `generated/` | Figures and numbers written by the scripts in `code/`. |
+| `figures/tau_logo.png` | Tel Aviv University logo. The current paper does not use it. |
 
 `LabC_report_revised.pdf` is the compiled paper.
 
 ### `results/`
 
 Plain-text log (`part1_summary.txt`, `part2_summary.txt`) and fit results (`part2_results.json`) of the last run.
+
+### Other files
+
+| File | Description |
+|---|---|
+| `requirements.txt` | The Python packages that the scripts need (numpy, scipy, matplotlib). |
+| `.gitignore` | Tells Git to leave out temporary Python and LaTeX files. |
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python code/run_all.py
+```
+
+Figures are written to `overleaf/figures/`, the numbers and tables quoted in the paper to
+`overleaf/generated/`, and a log of each run to `results/`.
+
+To compile the paper after that, upload the contents of `overleaf/` to an Overleaf project and compile `main.tex`,
+or run in `overleaf/`:
+
+```bash
+pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
