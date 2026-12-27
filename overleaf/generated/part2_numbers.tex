@@ -1,50 +1,55 @@
 % Part 2 (ATLAS dielectrons): numbers quoted in the paper.
 % Written by code/part2_dielectron_analysis.py
 % AUTO-GENERATED: do not edit by hand
-\newcommand{\AtlasEvents}{881586}                            % collision events in the file
-\newcommand{\AtlasElectrons}{2160299}                        % electron candidates (all pass Loose)
-\newcommand{\AtlasElMedium}{816137}                          % electrons passing Medium
-\newcommand{\AtlasElTight}{409048}                           % electrons passing Tight
+\newcommand{\AtlasEvents}{881\,586}                          % collision events in the file
+\newcommand{\AtlasElectrons}{2\,160\,299}                    % electron candidates (all pass Loose)
+\newcommand{\AtlasElMedium}{816\,137}                        % electrons passing Medium
+\newcommand{\AtlasElTight}{409\,048}                         % electrons passing Tight
 \newcommand{\AtlasMaxEl}{11}                                 % largest number of electrons in one event
-\newcommand{\AtlasPairsLoose}{1022765}                       % opposite-charge pairs, Loose
-\newcommand{\AtlasPairsMedium}{159866}                       % opposite-charge pairs, Medium
-\newcommand{\AtlasPairsTight}{42596}                         % opposite-charge pairs, Tight
+\newcommand{\AtlasPairsLoose}{1\,022\,765}                   % opposite-charge pairs, Loose
+\newcommand{\AtlasPairsMedium}{159\,866}                     % opposite-charge pairs, Medium
+\newcommand{\AtlasPairsTight}{42\,596}                       % opposite-charge pairs, Tight
 \newcommand{\AtlasSameTight}{8375}                           % same-charge pairs, Tight
 \newcommand{\AtlasPairsRatio}{24}                            % opposite-charge pairs, Loose / Tight
-\newcommand{\ZKeepTight}{66}                                 % Z signal pairs kept from Loose to Tight [%]
-\newcommand{\JpsiMass}{3.076}                                % Jpsi fitted mass [GeV], Tight
-\newcommand{\JpsiMassErr}{0.007}                             % total uncertainty = sqrt(stat^2 + sys^2) [GeV]
-\newcommand{\JpsiMassStat}{0.005}                            %   of which statistical [GeV]
-\newcommand{\JpsiMassSys}{0.005}                             %   of which systematic [GeV]
+\newcommand{\ZKeepTight}{67}                                 % Z signal pairs kept from Loose to Tight [%]
+\newcommand{\JpsiMass}{3.079}                                % Jpsi fitted mass [GeV], Tight
+\newcommand{\JpsiMassErr}{0.008}                             % total uncertainty = sqrt(stat^2 + sys^2) [GeV]
+\newcommand{\JpsiMassStat}{0.004}                            %   of which statistical [GeV]
+\newcommand{\JpsiMassSys}{0.007}                             %   of which systematic [GeV]
 \newcommand{\JpsiSysBkg}{0.000}                              %     sidebands [GeV]
-\newcommand{\JpsiSysRange}{0.005}                            %     fit range [GeV]
+\newcommand{\JpsiSysRange}{0.004}                            %     fit range [GeV]
 \newcommand{\JpsiSysBin}{0.001}                              %     binning [GeV]
-\newcommand{\JpsiGamma}{0.234}                               % fitted Lorentzian width (FWHM) [GeV]
-\newcommand{\JpsiGammaErr}{0.024}                            % total uncertainty [GeV]
+\newcommand{\JpsiSysShape}{0.005}                            %     line shape [GeV]
+\newcommand{\JpsiGamma}{0.23}                                % fitted Breit-Wigner width (FWHM) [GeV]
+\newcommand{\JpsiGammaErr}{0.04}                             % total uncertainty [GeV]
 \newcommand{\JpsiGammaRel}{7.6}                              % Gamma / m [%]
-\newcommand{\JpsiNsig}{2291}                                 % signal pairs (area of the Lorentzian)
-\newcommand{\JpsiNsigErr}{88}                                % its uncertainty
-\newcommand{\JpsiSignif}{63}                                 % local significance Z = sqrt(q0) [sigma]
+\newcommand{\JpsiGammaRelPm}{7.6\pm1.2}                      % with its uncertainty (math mode)
+\newcommand{\JpsiNsig}{1980}                                 % signal pairs (counted: pairs minus background in the signal region)
+\newcommand{\JpsiNsigErr}{66}                                % its uncertainty
+\newcommand{\JpsiArea}{2289}                                 % area of the Breit-Wigner
+\newcommand{\JpsiJointP}{0.03}                               % p-value of the joint fit of the whole window
+\newcommand{\JpsiDesign}{4.6}                                % design relative FWHM [%]
+\newcommand{\JpsiSignif}{47}                                 % local significance [sigma]
 \newcommand{\JpsiSignifLoose}{12}                            % local significance, Loose
-\newcommand{\JpsiSignifMedium}{46}                           % local significance, Medium
-\newcommand{\JpsiChi}{20.9}                                  % chi2 of the Lorentzian fit
+\newcommand{\JpsiSignifMedium}{37}                           % local significance, Medium
+\newcommand{\JpsiChi}{17.2}                                  % chi2 of the Breit-Wigner fit
 \newcommand{\JpsiDof}{15}                                    % degrees of freedom
-\newcommand{\JpsiChiNu}{1.39}                                % chi2 / dof of the Lorentzian fit
-\newcommand{\JpsiP}{0.14}                                    % p-value of the Lorentzian fit (math mode)
-\newcommand{\JpsiScale}{1.2}                                 % error scale factor sqrt(chi2/dof)
+\newcommand{\JpsiChiNu}{1.15}                                % chi2 / dof of the Breit-Wigner fit
+\newcommand{\JpsiP}{0.31}                                    % p-value of the Breit-Wigner fit (math mode)
+\newcommand{\JpsiScale}{1.1}                                 % error scale factor sqrt(chi2/dof)
 \newcommand{\JpsiChiNuSide}{1.22}                            % chi2 / dof of the sideband fit
 \newcommand{\JpsiDofSide}{27}                                % its degrees of freedom
 \newcommand{\JpsiPSide}{0.20}                                % p-value of the sideband fit (math mode)
-\newcommand{\JpsiChiNuLoose}{3.00}                           % chi2 / dof, Loose
-\newcommand{\JpsiPLoose}{8\times10^{-5}}                     % p-value, Loose
+\newcommand{\JpsiChiNuLoose}{2.96}                           % chi2 / dof, Loose
+\newcommand{\JpsiPLoose}{10^{-4}}                            % p-value, Loose
 \newcommand{\JpsiDofLoose}{15}                               % degrees of freedom, Loose
-\newcommand{\JpsiChiNuMedium}{1.05}                          % chi2 / dof, Medium
-\newcommand{\JpsiPMedium}{0.40}                              % p-value, Medium
+\newcommand{\JpsiChiNuMedium}{0.88}                          % chi2 / dof, Medium
+\newcommand{\JpsiPMedium}{0.59}                              % p-value, Medium
 \newcommand{\JpsiDofMedium}{15}                              % degrees of freedom, Medium
-\newcommand{\JpsiDiffPDG}{-0.7}                              % (m_fit - m_PDG)/m_PDG [%]
-\newcommand{\JpsiDiffGeV}{-0.021}                            % m_fit - m_PDG [GeV]
-\newcommand{\JpsiDiffSigma}{2.9}                             % n_sigma = |m_fit - m_PDG| / sqrt(sigma_m^2 + sigma_PDG^2)
-\newcommand{\JpsiPDG}{3.096900}                              % world-average mass [GeV] (PDG 2024)
+\newcommand{\JpsiDiffPDG}{-0.6}                              % (m_fit - m_PDG)/m_PDG [%]
+\newcommand{\JpsiDiffGeV}{-0.018}                            % m_fit - m_PDG [GeV]
+\newcommand{\JpsiDiffSigma}{2.3}                             % n_sigma = |m_fit - m_PDG| / sqrt(sigma_m^2 + sigma_PDG^2)
+\newcommand{\JpsiPDG}{3.096900}                              % world-average mass [GeV] (PDG 2024; Z: constant width)
 \newcommand{\JpsiPDGErr}{0.000006}                           % its uncertainty [GeV]
 \newcommand{\JpsiWinLo}{2.2}                                 % Win region, lower edge [GeV]
 \newcommand{\JpsiWinHi}{4.4}                                 % Win region, upper edge [GeV]
@@ -53,25 +58,30 @@
 \newcommand{\JpsiPeakLo}{2.80}                               % Peak region, lower edge [GeV]
 \newcommand{\JpsiPeakHi}{3.35}                               % Peak region, upper edge [GeV]
 \newcommand{\JpsiBin}{30}                                    % bin width [MeV]
-\newcommand{\UpsMass}{9.57}                                  % Upsilon fitted mass [GeV], Tight
-\newcommand{\UpsMassErr}{0.08}                               % total uncertainty = sqrt(stat^2 + sys^2) [GeV]
+\newcommand{\UpsMass}{9.59}                                  % Upsilon fitted mass [GeV], Tight
+\newcommand{\UpsMassErr}{0.10}                               % total uncertainty = sqrt(stat^2 + sys^2) [GeV]
 \newcommand{\UpsMassStat}{0.08}                              %   of which statistical [GeV]
-\newcommand{\UpsMassSys}{0.03}                               %   of which systematic [GeV]
+\newcommand{\UpsMassSys}{0.07}                               %   of which systematic [GeV]
 \newcommand{\UpsSysBkg}{0.00}                                %     sidebands [GeV]
 \newcommand{\UpsSysRange}{0.02}                              %     fit range [GeV]
 \newcommand{\UpsSysBin}{0.02}                                %     binning [GeV]
-\newcommand{\UpsGamma}{1.1}                                  % fitted Lorentzian width (FWHM) [GeV]
-\newcommand{\UpsGammaErr}{0.4}                               % total uncertainty [GeV]
-\newcommand{\UpsGammaRel}{11.4}                              % Gamma / m [%]
-\newcommand{\UpsNsig}{619}                                   % signal pairs (area of the Lorentzian)
-\newcommand{\UpsNsigErr}{85}                                 % its uncertainty
-\newcommand{\UpsSignif}{20}                                  % local significance Z = sqrt(q0) [sigma]
-\newcommand{\UpsSignifLoose}{5.4}                            % local significance, Loose
-\newcommand{\UpsSignifMedium}{15}                            % local significance, Medium
-\newcommand{\UpsChi}{54.4}                                   % chi2 of the Lorentzian fit
+\newcommand{\UpsSysShape}{0.06}                              %     line shape [GeV]
+\newcommand{\UpsGamma}{1.1}                                  % fitted Breit-Wigner width (FWHM) [GeV]
+\newcommand{\UpsGammaErr}{0.5}                               % total uncertainty [GeV]
+\newcommand{\UpsGammaRel}{11.5}                              % Gamma / m [%]
+\newcommand{\UpsGammaRelPm}{11\pm5}                          % with its uncertainty (math mode)
+\newcommand{\UpsNsig}{500}                                   % signal pairs (counted: pairs minus background in the signal region)
+\newcommand{\UpsNsigErr}{42}                                 % its uncertainty
+\newcommand{\UpsArea}{618}                                   % area of the Breit-Wigner
+\newcommand{\UpsJointP}{0.16}                                % p-value of the joint fit of the whole window
+\newcommand{\UpsDesign}{4.0}                                 % design relative FWHM [%]
+\newcommand{\UpsSignif}{14}                                  % local significance [sigma]
+\newcommand{\UpsSignifLoose}{3.7}                            % local significance, Loose
+\newcommand{\UpsSignifMedium}{12}                            % local significance, Medium
+\newcommand{\UpsChi}{55.2}                                   % chi2 of the Breit-Wigner fit
 \newcommand{\UpsDof}{24}                                     % degrees of freedom
-\newcommand{\UpsChiNu}{2.27}                                 % chi2 / dof of the Lorentzian fit
-\newcommand{\UpsP}{4\times10^{-4}}                           % p-value of the Lorentzian fit (math mode)
+\newcommand{\UpsChiNu}{2.30}                                 % chi2 / dof of the Breit-Wigner fit
+\newcommand{\UpsP}{3\times10^{-4}}                           % p-value of the Breit-Wigner fit (math mode)
 \newcommand{\UpsScale}{1.5}                                  % error scale factor sqrt(chi2/dof)
 \newcommand{\UpsChiNuSide}{0.78}                             % chi2 / dof of the sideband fit
 \newcommand{\UpsDofSide}{26}                                 % its degrees of freedom
@@ -82,10 +92,10 @@
 \newcommand{\UpsChiNuMedium}{1.75}                           % chi2 / dof, Medium
 \newcommand{\UpsPMedium}{0.01}                               % p-value, Medium
 \newcommand{\UpsDofMedium}{24}                               % degrees of freedom, Medium
-\newcommand{\UpsDiffPDG}{1.2}                                % (m_fit - m_PDG)/m_PDG [%]
-\newcommand{\UpsDiffGeV}{0.11}                               % m_fit - m_PDG [GeV]
-\newcommand{\UpsDiffSigma}{1.4}                              % n_sigma = |m_fit - m_PDG| / sqrt(sigma_m^2 + sigma_PDG^2)
-\newcommand{\UpsPDG}{9.4604}                                 % world-average mass [GeV] (PDG 2024)
+\newcommand{\UpsDiffPDG}{1.4}                                % (m_fit - m_PDG)/m_PDG [%]
+\newcommand{\UpsDiffGeV}{0.13}                               % m_fit - m_PDG [GeV]
+\newcommand{\UpsDiffSigma}{1.3}                              % n_sigma = |m_fit - m_PDG| / sqrt(sigma_m^2 + sigma_PDG^2)
+\newcommand{\UpsPDG}{9.4604}                                 % world-average mass [GeV] (PDG 2024; Z: constant width)
 \newcommand{\UpsPDGErr}{0.0001}                              % its uncertainty [GeV]
 \newcommand{\UpsWinLo}{7.0}                                  % Win region, lower edge [GeV]
 \newcommand{\UpsWinHi}{12.5}                                 % Win region, upper edge [GeV]
@@ -94,39 +104,44 @@
 \newcommand{\UpsPeakLo}{8.3}                                 % Peak region, lower edge [GeV]
 \newcommand{\UpsPeakHi}{11.0}                                % Peak region, upper edge [GeV]
 \newcommand{\UpsBin}{100}                                    % bin width [MeV]
-\newcommand{\ZMass}{89.99}                                   % Z fitted mass [GeV], Tight
-\newcommand{\ZMassErr}{0.23}                                 % total uncertainty = sqrt(stat^2 + sys^2) [GeV]
-\newcommand{\ZMassStat}{0.10}                                %   of which statistical [GeV]
-\newcommand{\ZMassSys}{0.20}                                 %   of which systematic [GeV]
+\newcommand{\ZMass}{90.05}                                   % Z fitted mass [GeV], Tight
+\newcommand{\ZMassErr}{0.51}                                 % total uncertainty = sqrt(stat^2 + sys^2) [GeV]
+\newcommand{\ZMassStat}{0.09}                                %   of which statistical [GeV]
+\newcommand{\ZMassSys}{0.50}                                 %   of which systematic [GeV]
 \newcommand{\ZSysBkg}{0.00}                                  %     sidebands [GeV]
-\newcommand{\ZSysRange}{0.20}                                %     fit range [GeV]
+\newcommand{\ZSysRange}{0.18}                                %     fit range [GeV]
 \newcommand{\ZSysBin}{0.00}                                  %     binning [GeV]
-\newcommand{\ZGamma}{6.3}                                    % fitted Lorentzian width (FWHM) [GeV]
-\newcommand{\ZGammaErr}{0.7}                                 % total uncertainty [GeV]
-\newcommand{\ZGammaRel}{7.0}                                 % Gamma / m [%]
-\newcommand{\ZNsig}{23528}                                   % signal pairs (area of the Lorentzian)
-\newcommand{\ZNsigErr}{735}                                  % its uncertainty
-\newcommand{\ZSignif}{306}                                   % local significance Z = sqrt(q0) [sigma]
-\newcommand{\ZSignifLoose}{212}                              % local significance, Loose
-\newcommand{\ZSignifMedium}{308}                             % local significance, Medium
-\newcommand{\ZChi}{207.4}                                    % chi2 of the Lorentzian fit
+\newcommand{\ZSysShape}{0.46}                                %     line shape [GeV]
+\newcommand{\ZGamma}{6.3}                                    % fitted Breit-Wigner width (FWHM) [GeV]
+\newcommand{\ZGammaErr}{0.8}                                 % total uncertainty [GeV]
+\newcommand{\ZGammaRel}{6.9}                                 % Gamma / m [%]
+\newcommand{\ZGammaRelPm}{6.9\pm0.8}                         % with its uncertainty (math mode)
+\newcommand{\ZNsig}{19708}                                   % signal pairs (counted: pairs minus background in the signal region)
+\newcommand{\ZNsigErr}{153}                                  % its uncertainty
+\newcommand{\ZArea}{23526}                                   % area of the Breit-Wigner
+\newcommand{\ZJointP}{3\times10^{-78}}                       % p-value of the joint fit of the whole window
+\newcommand{\ZDesign}{2.6}                                   % design relative FWHM [%]
+\newcommand{\ZSignif}{198}                                   % local significance [sigma]
+\newcommand{\ZSignifLoose}{168}                              % local significance, Loose
+\newcommand{\ZSignifMedium}{213}                             % local significance, Medium
+\newcommand{\ZChi}{170.4}                                    % chi2 of the Breit-Wigner fit
 \newcommand{\ZDof}{21}                                       % degrees of freedom
-\newcommand{\ZChiNu}{9.88}                                   % chi2 / dof of the Lorentzian fit
-\newcommand{\ZP}{10^{-32}}                                   % p-value of the Lorentzian fit (math mode)
-\newcommand{\ZScale}{3.1}                                    % error scale factor sqrt(chi2/dof)
+\newcommand{\ZChiNu}{8.12}                                   % chi2 / dof of the Breit-Wigner fit
+\newcommand{\ZP}{2\times10^{-25}}                            % p-value of the Breit-Wigner fit (math mode)
+\newcommand{\ZScale}{2.8}                                    % error scale factor sqrt(chi2/dof)
 \newcommand{\ZChiNuSide}{2.02}                               % chi2 / dof of the sideband fit
 \newcommand{\ZDofSide}{46}                                   % its degrees of freedom
 \newcommand{\ZPSide}{5\times10^{-5}}                         % p-value of the sideband fit (math mode)
-\newcommand{\ZChiNuLoose}{10.85}                             % chi2 / dof, Loose
-\newcommand{\ZPLoose}{10^{-36}}                              % p-value, Loose
+\newcommand{\ZChiNuLoose}{9.00}                              % chi2 / dof, Loose
+\newcommand{\ZPLoose}{5\times10^{-29}}                       % p-value, Loose
 \newcommand{\ZDofLoose}{21}                                  % degrees of freedom, Loose
-\newcommand{\ZChiNuMedium}{12.95}                            % chi2 / dof, Medium
-\newcommand{\ZPMedium}{10^{-45}}                             % p-value, Medium
+\newcommand{\ZChiNuMedium}{10.72}                            % chi2 / dof, Medium
+\newcommand{\ZPMedium}{4\times10^{-36}}                      % p-value, Medium
 \newcommand{\ZDofMedium}{21}                                 % degrees of freedom, Medium
-\newcommand{\ZDiffPDG}{-1.3}                                 % (m_fit - m_PDG)/m_PDG [%]
-\newcommand{\ZDiffGeV}{-1.20}                                % m_fit - m_PDG [GeV]
-\newcommand{\ZDiffSigma}{5.3}                                % n_sigma = |m_fit - m_PDG| / sqrt(sigma_m^2 + sigma_PDG^2)
-\newcommand{\ZPDG}{91.188}                                   % world-average mass [GeV] (PDG 2024)
+\newcommand{\ZDiffPDG}{-1.2}                                 % (m_fit - m_PDG)/m_PDG [%]
+\newcommand{\ZDiffGeV}{-1.10}                                % m_fit - m_PDG [GeV]
+\newcommand{\ZDiffSigma}{2.2}                                % n_sigma = |m_fit - m_PDG| / sqrt(sigma_m^2 + sigma_PDG^2)
+\newcommand{\ZPDG}{91.154}                                   % world-average mass [GeV] (PDG 2024; Z: constant width)
 \newcommand{\ZPDGErr}{0.002}                                 % its uncertainty [GeV]
 \newcommand{\ZWinLo}{60}                                     % Win region, lower edge [GeV]
 \newcommand{\ZWinHi}{120}                                    % Win region, upper edge [GeV]
@@ -135,15 +150,155 @@
 \newcommand{\ZPeakLo}{84}                                    % Peak region, lower edge [GeV]
 \newcommand{\ZPeakHi}{96}                                    % Peak region, upper edge [GeV]
 \newcommand{\ZBin}{500}                                      % bin width [MeV]
-\newcommand{\PsiExcess}{3}                                   % pairs above the fitted curve in the psi(2S) region
+\newcommand{\JpsiLorShift}{3}                                % decrease of the mass with a non-relativistic Lorentzian [MeV]
+\newcommand{\JpsiLorChiNu}{1.39}                             % chi2 / dof with a non-relativistic Lorentzian
+\newcommand{\UpsLorShift}{22}                                % decrease of the mass with a non-relativistic Lorentzian [MeV]
+\newcommand{\UpsLorChiNu}{2.27}                              % chi2 / dof with a non-relativistic Lorentzian
+\newcommand{\ZLorShift}{62}                                  % decrease of the mass with a non-relativistic Lorentzian [MeV]
+\newcommand{\ZLorChiNu}{9.88}                                % chi2 / dof with a non-relativistic Lorentzian
+\newcommand{\PsiExcess}{16}                                  % pairs above the fitted curve in the psi(2S) region
 \newcommand{\PsiExcessErr}{17}                               % its uncertainty
-\newcommand{\PsiExpected}{276}                               % pairs expected there from the fitted curve
-\newcommand{\PsiSignif}{0.2}                                 % significance of the psi(2S) excess [sigma]
-\newcommand{\PsiNeeded}{50}                                  % excess needed for 3 sigma in that region
+\newcommand{\PsiExpected}{263}                               % pairs expected there from the fitted curve
+\newcommand{\PsiSignif}{1.0}                                 % significance of the psi(2S) excess [sigma]
+\newcommand{\PsiNeeded}{49}                                  % excess needed for 3 sigma in that region
 \newcommand{\PsiNeededFrac}{2}                               % the same, as % of the J/psi yield
 \newcommand{\PsiLo}{3.50}                                    % psi(2S) region, lower edge [GeV]
 \newcommand{\PsiHi}{3.85}                                    % psi(2S) region, upper edge [GeV]
 \newcommand{\UpsSpacingTwo}{0.56}                            % m(2S) - m(1S) [GeV]
 \newcommand{\UpsSpacingThree}{0.89}                          % m(3S) - m(1S) [GeV]
-\newcommand{\ZTauLimit}{0.9}                                 % lower limit on the Z mean life, hbar/(Gamma + 1 sigma) [1e-25 s]
+\newcommand{\PsiTightBw}{1.2}                                % psi(2S) significance, Tight, bw
+\newcommand{\PsiTightBwN}{32\pm27}                           % its number of pairs (math mode)
+\newcommand{\PsiTightBwPWithout}{0.02}                       % p-value of the fit without a psi(2S)
+\newcommand{\PsiTightBwPWith}{0.02}                          % p-value of the fit with a psi(2S)
+\newcommand{\PsiTightCb}{7.2}                                % psi(2S) significance, Tight, cb
+\newcommand{\PsiTightCbN}{142\pm23}                          % its number of pairs (math mode)
+\newcommand{\PsiTightCbPWithout}{2\times10^{-6}}             % p-value of the fit without a psi(2S)
+\newcommand{\PsiTightCbPWith}{0.29}                          % p-value of the fit with a psi(2S)
+\newcommand{\PsiMediumBw}{0.0}                               % psi(2S) significance, Medium, bw
+\newcommand{\PsiMediumBwN}{0\pm52}                           % its number of pairs (math mode)
+\newcommand{\PsiMediumBwPWithout}{0.02}                      % p-value of the fit without a psi(2S)
+\newcommand{\PsiMediumBwPWith}{0.02}                         % p-value of the fit with a psi(2S)
+\newcommand{\PsiMediumCb}{3.3}                               % psi(2S) significance, Medium, cb
+\newcommand{\PsiMediumCbN}{139\pm43}                         % its number of pairs (math mode)
+\newcommand{\PsiMediumCbPWithout}{0.23}                      % p-value of the fit without a psi(2S)
+\newcommand{\PsiMediumCbPWith}{0.64}                         % p-value of the fit with a psi(2S)
+\newcommand{\PsiFreeMass}{3.57\pm0.03}                       % mass of the second peak when free [GeV] (math mode)
+\newcommand{\PsiExpectedMass}{3.67}                          % expected from the fitted J/psi mass and the known ratio [GeV]
+\newcommand{\JpsiCbMass}{3.084\pm0.005}                      % J/psi mass, Crystal Ball fit [GeV] (math mode)
+\newcommand{\UpsRelMid}{3.1}                                 % sigma/m at the Upsilon, between J/psi and Z [%]
+\newcommand{\UpsRelJpsi}{3.5}                                % sigma/m of the J/psi [%]
+\newcommand{\UpsRelZ}{2.0}                                   % sigma/m of the Z [%]
+\newcommand{\UpsRelOne}{5.8}                                 % sigma/m that a single Upsilon state would need [%]
+\newcommand{\UpsMidPOne}{3\times10^{-9}}                     % p-value of one Upsilon state, resolution Mid
+\newcommand{\UpsMidPThree}{0.08}                             % p-value of three states
+\newcommand{\UpsMidSigma}{7.2}                               % preference for three states [sigma]
+\newcommand{\UpsJpsiPOne}{2\times10^{-6}}                    % p-value of one Upsilon state, resolution Jpsi
+\newcommand{\UpsJpsiPThree}{0.06}                            % p-value of three states
+\newcommand{\UpsJpsiSigma}{5.8}                              % preference for three states [sigma]
+\newcommand{\UpsYieldOne}{260\pm39}                          % pairs in the 1S state (math mode)
+\newcommand{\UpsYieldTwo}{111\pm53}                          % pairs in the 2S state (math mode)
+\newcommand{\UpsYieldThree}{162\pm51}                        % pairs in the 3S state (math mode)
+\newcommand{\ZresSysRange}{0.11}                             % largest shift of the Z mass with another fit region [GeV]
+\newcommand{\ZjointMass}{90.49}                              % Z mass when the background is fitted together with the peak [GeV]
+\newcommand{\JpsiShapeLo}{2.6}                               % fit with resolution, lower edge [GeV]
+\newcommand{\JpsiShapeHi}{3.4}                               % fit with resolution, upper edge [GeV]
+\newcommand{\UpsShapeLo}{8.3}                                % fit with resolution, lower edge [GeV]
+\newcommand{\UpsShapeHi}{11.0}                               % fit with resolution, upper edge [GeV]
+\newcommand{\ZShapeLo}{80}                                   % fit with resolution, lower edge [GeV]
+\newcommand{\ZShapeHi}{100}                                  % fit with resolution, upper edge [GeV]
+\newcommand{\ZfreeMassShift}{0.08}                           % Z mass shift when the natural width is free [GeV]
+\newcommand{\JpsiCbP}{0.89}                                  % p-value of the Crystal Ball fit
+\newcommand{\UpsVarJpsi}{5.8}                                % preference for three states with that change [sigma]
+\newcommand{\UpsVarWide}{4.4}                                % preference for three states with that change [sigma]
+\newcommand{\UpsVarTail}{5.6}                                % preference for three states with that change [sigma]
+\newcommand{\UpsVarCurved}{4.7}                              % preference for three states with that change [sigma]
+\newcommand{\UpsVarBoth}{3.3}                                % preference for three states with that change [sigma]
+\newcommand{\JpsiNsigChange}{+1}                             % change of the counted excess with the other sidebands [%]
+\newcommand{\JpsiNsigJoint}{-6}                              % the same, with a background fitted together with the peak [%]
+\newcommand{\UpsNsigChange}{+1}                              % change of the counted excess with the other sidebands [%]
+\newcommand{\UpsNsigJoint}{+12}                              % the same, with a background fitted together with the peak [%]
+\newcommand{\ZNsigChange}{-1}                                % change of the counted excess with the other sidebands [%]
+\newcommand{\ZNsigJoint}{+3}                                 % the same, with a background fitted together with the peak [%]
+\newcommand{\UpsOneMassPm}{9.34\pm0.08}                      % Upsilon mass, fit with resolution [GeV] (math mode)
+\newcommand{\UpsOneDiff}{-0.12}                              % minus the world average [GeV]
+\newcommand{\UpsOneDiffRel}{-1.2}                            % relative difference [%]
+\newcommand{\UpsOneNSigma}{1.4}                              % difference in standard deviations
+\newcommand{\ZresMassPm}{90.51\pm0.15}                       % Z mass, fit with resolution [GeV] (math mode)
+\newcommand{\ZresDiff}{-0.64}                                % minus the world average [GeV]
+\newcommand{\ZresDiffRel}{-0.7}                              % relative difference [%]
+\newcommand{\ZresNSigma}{4.2}                                % difference in standard deviations
+\newcommand{\JpsiCbMassPm}{3.084\pm0.005}                    % Jpsi mass, fit with resolution [GeV] (math mode)
+\newcommand{\JpsiCbDiff}{-0.013}                             % minus the world average [GeV]
+\newcommand{\JpsiCbDiffRel}{-0.4}                            % relative difference [%]
+\newcommand{\JpsiCbNSigma}{2.5}                              % difference in standard deviations
+\newcommand{\JpsiEndcapDrop}{4.2}                            % how much lower the J/psi is in the end-caps [%]
+\newcommand{\UpsRatioLo}{9.4}                                % smallest Upsilon(1S) mass for the fixed yield ratios [GeV]
+\newcommand{\UpsRatioHi}{9.5}                                % largest [GeV]
+\newcommand{\ZresDiffRelAbs}{0.7}                            % Z mass below the world average [%]
+\newcommand{\JpsiDiffRelAbs}{0.6}                            % J/psi, two-step fit [%]
+\newcommand{\UpsLowSigma}{2.3}                               % barrel pairs, sigma/m = 4% and alpha = 0.5: least favourable case [sigma]
+\newcommand{\JpsiBarrelTail}{3.097}                          % barrel J/psi mass with the tail parameter fixed [GeV]
+\newcommand{\JpsiEndcapTail}{1.2}                            % end-cap J/psi: a tail with the usual alpha is disfavoured by [sigma]
+\newcommand{\UpsTwoSigma}{3.0}                               % preference for three states over two [sigma]
+\newcommand{\UpsTwoP}{0.01}                                  % p-value of two Upsilon states
+\newcommand{\JpsiCrackN}{70}                                 % J/psi pairs in the transition region
+\newcommand{\JpsiCrackNSigma}{1.9}                           % above the world average [standard deviations]
+\newcommand{\UpsAlpha}{0.78}                                 % tail parameter used for the Upsilon
+\newcommand{\UpsBarrelSigma}{5.8}                            % preference for three states, barrel pairs only [sigma]
+\newcommand{\ContinuumDropLow}{80}                           % Loose / Tight pairs at 4-8 GeV
+\newcommand{\ContinuumDropHigh}{17}                          % Loose / Tight pairs at 110-200 GeV
+\newcommand{\JpsiBarrelRes}{3.3}                             % sigma/m, Jpsi, Barrel pairs [%]
+\newcommand{\JpsiBarrelP}{0.91}                              % p-value of the fit
+\newcommand{\JpsiBarrel}{3.090\pm0.005}                      % Jpsi mass, Barrel pairs [GeV] (math mode)
+\newcommand{\JpsiBarrelDiff}{-0.2\pm0.2}                     % relative to the world average [%] (math mode)
+\newcommand{\ZBarrelRes}{1.8}                                % sigma/m, Z, Barrel pairs [%]
+\newcommand{\ZBarrelP}{0.21}                                 % p-value of the fit
+\newcommand{\ZBarrel}{90.66\pm0.07}                          % Z mass, Barrel pairs [GeV] (math mode)
+\newcommand{\ZBarrelDiff}{-0.5\pm0.1}                        % relative to the world average [%] (math mode)
+\newcommand{\ZMixedRes}{2.2}                                 % sigma/m, Z, Mixed pairs [%]
+\newcommand{\ZMixedP}{0.05}                                  % p-value of the fit
+\newcommand{\ZMixed}{90.29\pm0.12}                           % Z mass, Mixed pairs [GeV] (math mode)
+\newcommand{\ZMixedDiff}{-0.9\pm0.1}                         % relative to the world average [%] (math mode)
+\newcommand{\JpsiEndcapRes}{5.8}                             % sigma/m, Jpsi, Endcap pairs [%]
+\newcommand{\JpsiEndcapP}{0.98}                              % p-value of the fit
+\newcommand{\JpsiEndcap}{2.966\pm0.015}                      % Jpsi mass, Endcap pairs [GeV] (math mode)
+\newcommand{\JpsiEndcapDiff}{-4.2\pm0.5}                     % relative to the world average [%] (math mode)
+\newcommand{\ZEndcapRes}{2.4}                                % sigma/m, Z, Endcap pairs [%]
+\newcommand{\ZEndcapP}{0.69}                                 % p-value of the fit
+\newcommand{\ZEndcap}{90.10\pm0.24}                          % Z mass, Endcap pairs [GeV] (math mode)
+\newcommand{\ZEndcapDiff}{-1.2\pm0.3}                        % relative to the world average [%] (math mode)
+\newcommand{\JpsiCrackRes}{4.5}                              % sigma/m, Jpsi, Crack pairs [%]
+\newcommand{\JpsiCrackP}{0.24}                               % p-value of the fit
+\newcommand{\JpsiCrack}{3.158\pm0.033}                       % Jpsi mass, Crack pairs [GeV] (math mode)
+\newcommand{\JpsiCrackDiff}{2.0\pm1.1}                       % relative to the world average [%] (math mode)
+\newcommand{\ZCrackRes}{4.0}                                 % sigma/m, Z, Crack pairs [%]
+\newcommand{\ZCrackP}{0.44}                                  % p-value of the fit
+\newcommand{\ZCrack}{89.36\pm0.24}                           % Z mass, Crack pairs [GeV] (math mode)
+\newcommand{\ZCrackDiff}{-2.0\pm0.3}                         % relative to the world average [%] (math mode)
+\newcommand{\EtaShiftBarrelLo}{0.2}                          % Z mass below the world average, eta bins, Barrel: smallest [%]
+\newcommand{\EtaShiftBarrelHi}{0.7}                          % largest [%]
+\newcommand{\EtaShiftCrackLo}{2.3}                           % Z mass below the world average, eta bins, Crack: smallest [%]
+\newcommand{\EtaShiftCrackHi}{2.3}                           % largest [%]
+\newcommand{\EtaShiftEndcapLo}{0.9}                          % Z mass below the world average, eta bins, Endcap: smallest [%]
+\newcommand{\EtaShiftEndcapHi}{1.2}                          % largest [%]
+\newcommand{\JpsiExcessLoose}{-280}                          % counted J/psi excess, Loose
+\newcommand{\JpsiExcessLooseErr}{371}                        % its uncertainty
+\newcommand{\ZresMass}{90.51}                                % Z mass, fit with resolution [GeV]
+\newcommand{\ZresDiffPDG}{-0.7}                              % relative to the world average [%]
+\newcommand{\ZresSigma}{1.9}                                 % resolution sigma [GeV]
+\newcommand{\ZresFWHMRel}{5.1}                               % FWHM of the fitted resolution function / m [%]
+\newcommand{\ZresAlpha}{0.72}                                % start of the tail, in units of sigma
+\newcommand{\ZresAlphaErr}{0.04}                             % its uncertainty
+\newcommand{\ZfreeSigmas}{2.0}                               % improvement when the natural width is free [sigma]
+\newcommand{\ZresChi}{35}                                    % -2 ln L of that fit
+\newcommand{\ZresDof}{36}                                    % its degrees of freedom
+\newcommand{\ZresP}{0.53}                                    % its p-value
+\newcommand{\ZfreeGamma}{2.9}                                % natural width when left free [GeV]
+\newcommand{\ZfreeGammaErr}{0.2}                             % its uncertainty [GeV]
+\newcommand{\ZfreeSigma}{1.6}                                % resolution sigma in that fit [GeV]
+\newcommand{\ZTailLowFar}{61}                                % data / curve, 60-72 GeV [%]
+\newcommand{\ZTailLow}{89}                                   % data / curve, 72-84 GeV [%]
+\newcommand{\ZTailHigh}{53}                                  % data / curve, 96-108 GeV [%]
+\newcommand{\ZTailHighFar}{42}                               % data / curve, 108-120 GeV [%]
+\newcommand{\ZTauLimit}{0.94}                                % lower limit on the Z mean life, hbar/(Gamma + 1 sigma) [1e-25 s]
 \newcommand{\ZGammaPDGRatio}{2.5}                            % fitted width / world-average natural width

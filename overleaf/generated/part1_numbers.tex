@@ -18,13 +18,6 @@
 \newcommand{\PiGaussChiNu}{10.15}                            % chi2/dof of the Gaussian fit
 \newcommand{\PiGaussDof}{47}                                 % its degrees of freedom
 \newcommand{\PiGaussP}{2\times10^{-72}}                      % p-value of the Gaussian fit (math mode)
-\newcommand{\PiLorCentre}{134.9800007}                       % Lorentzian fit centre [MeV]
-\newcommand{\PiLorCentreErr}{0.0000070}                      % its uncertainty [MeV]
-\newcommand{\PiLorGamma}{215}                                % Lorentzian fit FWHM [eV]
-\newcommand{\PiLorGammaErr}{13}                              % its uncertainty [eV]
-\newcommand{\PiLorChiNu}{17.52}                              % chi2/dof of the Lorentzian fit
-\newcommand{\PiLorDof}{47}                                   % its degrees of freedom
-\newcommand{\PiLorP}{2\times10^{-142}}                       % p-value of the Lorentzian fit (math mode)
 \newcommand{\PiGaussFWHM}{412}                               % FWHM of the Gaussian fit [eV]
 \newcommand{\PiRobustWidth}{173}                             % 1.4826 x median absolute deviation [eV]
 \newcommand{\PiSigmaMedian}{161}                             % median sigma_i [eV]
@@ -46,7 +39,19 @@
 \newcommand{\PiAllMassErr}{0.0000014}                        % its uncertainty [MeV]
 \newcommand{\PiScanShift}{0.0}                               % largest change of the mass over the cuts [eV]
 \newcommand{\PiNaiveShift}{13.8}                             % largest change from the naive 1-c [eV]
-\newcommand{\PiWidthRatio}{22}                               % observed width / natural width
+\newcommand{\PiFWHM}{350}                                    % observed FWHM [eV]
+\newcommand{\PiFWHMErr}{10}                                  % its uncertainty (bootstrap) [eV]
+\newcommand{\PiFWHMRound}{370}                               % FWHM expected from rounding [eV]
+\newcommand{\PiRoundChi}{51}                                 % chi2 of the rounding shape, no free parameter
+\newcommand{\PiRoundBins}{50}                                % its number of bins
+\newcommand{\PiRoundP}{0.45}                                 % its p-value
+\newcommand{\PiPull}{0.99}                                   % standard deviation of (m - 134.98 MeV)/sigma_i
+\newcommand{\PiBeyond}{0}                                    % events beyond the largest possible rounding error
+\newcommand{\PiBeyondNatural}{58}                            % expected number with the natural width of the pion
+\newcommand{\PiHighE}{1221}                                  % pions above 10 GeV
+\newcommand{\PiFWHMRoundErr}{10}                             % its spread for samples of this size [eV]
+\newcommand{\PiFWHMDiff}{1.4}                                % observed - expected FWHM, in units of that spread
+\newcommand{\PiWidthRatio}{45}                               % observed FWHM / natural width
 \newcommand{\PiWorldDiff}{3.2}                               % m0 - world average [keV]
 \newcommand{\PiWorldSigma}{6.4}                              % difference / combined uncertainty
 \newcommand{\PiInputDiff}{0.4}                               % |m0 - 134.98 MeV| [eV]

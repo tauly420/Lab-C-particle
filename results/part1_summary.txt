@@ -6,7 +6,6 @@
 [4] weighted mean (32 events left out): 134.9800004 +- 0.0000014 MeV
     arithmetic mean 134.97935 +- 0.00068 MeV, median 134.9800004 MeV
     Gaussian fit: centre 134.9800002 +- 0.0000058 MeV, sigma 174.8 +- 4.7 eV, chi2/dof 476.9/47, p = 10^-71.8
-    Lorentzian fit: centre 134.9800007 +- 0.0000070 MeV, Gamma 215.2 +- 12.9 eV, chi2/dof 823.5/47, p = 10^-141.7
 [5] robust width 1.4826 x MAD = 173 eV; natural width 7.81 eV (22 times smaller)
     9868 events within 1.5 keV of the peak, farthest 6.8 MeV
 [6] events more than 1.5 keV away: 132, opening angle below 12.71 deg (all events: median 46 deg)
@@ -22,3 +21,8 @@
     cut   1000 x median:    4 events out, mass 134.9800004 +- 0.0000014 MeV
     cut    inf x median:    0 events out, mass 134.9800004 +- 0.0000014 MeV
     naive 1 - r1.r2 instead of |r1 - r2|^2/2: largest change 13.77 eV (at theta12 = 0.0006 deg)
+[7] peak expected from rounding, no free parameter: chi2 50.7 for 50 bins, p = 10^-0.35
+    FWHM: observed 352 +- 10 eV, from rounding 368 +- 12 eV, observed / natural = 45
+    events beyond the largest rounding error: 0; expected with a natural width of 7.81 eV: 58
+    pulls about 134.98 MeV: mean -0.002, standard deviation 0.993
+    pions above 10 GeV: 1221, highest energy 5.64e+18 eV, decay length there 1057 m

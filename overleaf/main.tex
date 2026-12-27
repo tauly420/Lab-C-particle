@@ -5,19 +5,23 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.markings}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
-% ------------------------------------------------------------------ marking the changes since the second v5 draft
+% ------------------------------------------------------------------ marking the changes since the submitted version
 % \markchangestrue  : every new or rewritten passage is printed in red
 % \markchangesfalse : clean version
 \newif\ifmarkchanges
 \markchangesfalse
 \ifmarkchanges
-  \newcommand{\new}[1]{{\color{red}#1}}
-  \newcommand{\startnew}{\color{red}}
+  \newcommand{\new}[1]{\leavevmode{\color{red}#1}}
+  \newenvironment{newtext}{\color{red}}{}
+  \newcommand{\newfloat}{\color{red}}   % for tables and equations that are entirely new
 \else
   \newcommand{\new}[1]{#1}
-  \newcommand{\startnew}{}
+  \newenvironment{newtext}{}{}
+  \newcommand{\newfloat}{}
 \fi
 
 \newcommand{\todo}[1]{\textcolor{magenta}{[TODO: #1]}}
@@ -25,6 +29,13 @@
 
 \input{generated/part1_numbers.tex}
 \input{generated/part2_numbers.tex}
+
+% let two wide figures share one page
+\renewcommand{\dbltopfraction}{0.97}
+\renewcommand{\textfraction}{0.02}
+\setcounter{dbltopnumber}{3}
+% pages that hold only figures start at the top
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
 
 \begin{document}
 
@@ -47,166 +58,372 @@ $J/\psi$, $\Upsilon$ and $Z$ Resonances in ATLAS Dielectron Data}
 \email[Corresponding author: ]{sarag@mail.tau.ac.il}
 \affiliation{School of Physics and Astronomy, Tel Aviv University, Tel Aviv 6997801, Israel}
 
-\date{November 20, 2026}
+\date{November 20, 2026; revised December 27, 2026}
 
 \begin{abstract}
 \noindent\textbf{Abstract}\par\smallskip
-Unstable particles are found and identified through the invariant mass of their decay products, the method behind
-discoveries from the $J/\psi$ to the Higgs boson. A measurement of the neutral-pion mass in simulated
-$\pi^0\to\gamma\gamma$ decays and a search for resonances in the electron--positron mass spectrum recorded with the ATLAS
-detector at the LHC are presented. In $10^4$ simulated decays a single peak with a measured mass of
-$\PiMass\pm\PiMassErr$\,MeV is observed; its width of \PiRobustWidth\,eV is \new{consistent with} the six-digit rounding of the stored
-values and is \PiWidthRatio{} times the natural width of the pion. In \AtlasEvents{} collision events, three resonances are
-observed in pairs of opposite charge only, with measured masses of
-$\JpsiMass\pm\JpsiMassErr$, $\UpsMass\pm\UpsMassErr$ and $\ZMass\pm\ZMassErr$\,GeV, with the statistical and
-systematic uncertainties added in quadrature. These observations, which have significances of
-\JpsiSignif, \UpsSignif{} and \ZSignif{} standard deviations, are compatible with the production and decay of the
-$J/\psi$, the unresolved $\Upsilon(1S,2S,3S)$ states and the $Z$ boson.
+\begin{newtext}We report two independent measurements that reconstruct unstable particles from the invariant mass of their decay products.
+The first uses a computer simulation of $10^4$ decays $\pi^0\to\gamma\gamma$, with no detector effects. We
+obtain a neutral-pion mass of $\PiMass\pm\PiMassErr$\,MeV, equal to the value of 134.98\,MeV that was evidently used to generate the sample. The peak
+has a full width at half maximum of $\PiFWHM\pm\PiFWHMErr$\,eV, \PiWidthRatio{} times the natural width of the pion, and is fully explained by the rounding of the
+simulated values to six digits. The second measurement
+uses real data: \AtlasEvents{} proton--proton collision events recorded by the ATLAS detector at the Large Hadron Collider (LHC), each with at least two electron
+candidates. The mass spectrum of the electron--positron pairs shows three peaks, at $\JpsiMass\pm\JpsiMassErr$, $\UpsMass\pm\UpsMassErr$
+and $\ZresMassPm$\,GeV, each with a significance far above 5 standard deviations. We identify them with
+the $J/\psi$, the $\Upsilon$ states and the $Z$ boson. The second peak probably contains more than one $\Upsilon$ state, since it is wider than our estimated resolution. The $J/\psi$ and $Z$ masses are 0.6\% and 0.7\%
+below the world averages. The shift depends on the region of the detector that the electrons cross, so we attribute it to the measurement of the electron energies.\end{newtext}
 \end{abstract}
 
 \maketitle
 
-% =====================================================================================
 \section{Introduction}
 
-The Standard Model describes matter in terms of six quarks and six leptons, whose interactions are carried by the
-photon, the $W^\pm$ and $Z$ bosons and the gluons~\cite{pdg,perkins}. Quarks are bound by the strong force into hadrons,
-either baryons of three quarks or mesons of a quark--antiquark pair~\cite{perkins,das}. Most of these particles are
-unstable and decay long before they could reach a detector, so they are known only through their decay products.
+\begin{newtext}
+\subsection{The Standard Model}
 
-A detector identifies those products by the way they interact with matter~\cite{das,kleinknecht}. A charged particle
-ionises a tracking detector along its path, and the curvature of the track in a magnetic field gives its momentum.
-Electrons and photons are absorbed in an electromagnetic calorimeter, which measures their energy; a photon differs from
-an electron by the absence of a track. Once the four-momenta of all decay products are measured, the mass of the parent
-follows from energy and momentum conservation. This is the invariant-mass method~\cite{perkins,das}: an unstable particle
-appears as a peak, a resonance, in the invariant-mass distribution of its decay products. The $J/\psi$, the $\Upsilon$
-and the $Z$ boson were all discovered as such peaks in lepton-pair spectra~\cite{aubert,herb,ua1}, and in 2012 the Higgs
-boson was observed as a peak in the two-photon and four-lepton spectra recorded by ATLAS~\cite{higgs}.
+The Standard Model is the theory of the elementary particles and of three of the four fundamental interactions: the
+strong, the electromagnetic and the weak~\cite{pdg,perkins,griffiths}. Gravity is not part of it, and is far too weak to
+matter in the processes studied here. The particles fall into two groups according to their spin. Matter is made of
+fermions of spin 1/2, and the interactions between them are carried by bosons of spin 1. The Higgs boson, the only
+elementary particle of spin 0, belongs to the field that gives the $W^\pm$ and $Z$ bosons and the fermions their masses.
 
-ATLAS is one of the two general-purpose detectors at the LHC, a cylinder built around the beam~\cite{atlasdet}. Moving
-outward from the collision point, the inner detector reconstructs charged tracks in a 2\,T solenoidal field, the
-electromagnetic and hadronic calorimeters measure the energies of electrons, photons and hadrons, and the muon
-spectrometer measures muons. An electron is reconstructed from an inner-detector track matched to an energy cluster in the
-electromagnetic calorimeter, so the electron analysis in this paper relies on these two subsystems.
+The fermions are six quarks and six leptons, arranged in three generations of increasing mass (Table~\ref{tab:sm}). Each
+has an antiparticle of the same mass and opposite charge. Ordinary matter contains only the first generation: the $u$ and
+$d$ quarks and the electron. Quarks carry the charge of the strong interaction, called colour, and leptons do not.
 
-The position of a peak gives the mass of the particle. Its width has two possible origins: the resolution of the
-measurement, and the natural width $\Gamma=\hbar/\tau$ of a state with mean life $\tau$~\cite{das}. Which of the two
-dominates decides whether a lifetime can be read from the line shape, so it has to be settled before a measured width is
-interpreted.
+\begin{table}[b]\newfloat
+\caption{The elementary fermions of the Standard Model, with electric charge $Q$ in units of the proton charge and
+approximate masses~\cite{pdg}. The neutrino masses are not known, but are below about 1\,eV.}
+\label{tab:sm}
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $Q$ & 1st gen. & 2nd gen. & 3rd gen. \\
+\midrule
+Quarks & $+\frac23$ & $u$ (2\,MeV) & $c$ (1.3\,GeV) & $t$ (173\,GeV) \\[2pt]
+       & $-\frac13$ & $d$ (5\,MeV) & $s$ (93\,MeV) & $b$ (4.2\,GeV) \\[2pt]
+Leptons & $-1$ & $e$ (0.511\,MeV) & $\mu$ (106\,MeV) & $\tau$ (1.78\,GeV) \\[2pt]
+        & $0$ & $\nu_e$ & $\nu_\mu$ & $\nu_\tau$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The neutral pion is the lightest hadron. It decays to two photons with a branching fraction of 98.8\%~\cite{pdg}.
-Its mean life, $\tau=(8.43\pm0.13)\times10^{-17}$\,s~\cite{pdg}, is far too short for the pion to leave a track, so
-its mass can only be reconstructed from the two photons.
+Quarks are never observed alone. The strong force binds them into hadrons without net colour, either baryons of three
+quarks or mesons of a quark--antiquark pair~\cite{perkins,das}. A meson is classified by its quark content and by its
+quantum numbers $J^{PC}$: the total angular momentum $J$, the parity $P=(-1)^{L+1}$ and, for a neutral meson made of a quark
+and its own antiquark, the charge-conjugation parity $C=(-1)^{L+S}$, where $L$ and $S$ are the orbital angular momentum and
+the spin of the pair. The mesons studied in this paper all have $L=0$. If the two spins are opposite ($S=0$) the meson is
+a pseudoscalar, $0^{-+}$, like the $\pi^0$; if they are parallel ($S=1$) it is a vector meson, $1^{--}$, like the $J/\psi$ and
+the $\Upsilon$.
+
+\subsection{Interactions and decays}
+
+Table~\ref{tab:forces} lists the three interactions and their carriers. The electromagnetic interaction acts on electric
+charge and is carried by the massless photon. The strong interaction acts on colour and is carried by eight gluons, which
+have colour themselves. The weak interaction acts on all fermions and is carried by the $W^\pm$ and $Z$ bosons. Because
+these are heavy, it is weak and of very short range at low energy. It is also the only one that can change the type
+(flavour) of a quark.
+
+\begin{table}[t]\newfloat
+\caption{The interactions of the Standard Model: carriers and their masses~\cite{pdg}, and the typical mean life of a
+hadron that decays through each~\cite{perkins}.}
+\label{tab:forces}
+\centering\small
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Interaction & Carrier & Mass & Mean life [s] \\
+\midrule
+Strong & gluons ($g$) & 0 & $\sim10^{-23}$ \\
+Electromagnetic & photon ($\gamma$) & 0 & $10^{-20}$--$10^{-16}$ \\
+Weak & $W^\pm$, $Z$ & 80.4, 91.2\,GeV & $\gtrsim10^{-13}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A particle decays to lighter ones unless a conservation law forbids it, which is why most particles are unstable. The average time
+it lives is its mean life $\tau$. If it can decay in several ways, the branching fraction of each is the fraction of the decays that go that way. A particle that lives for a short time does not have one
+exact mass: its mass is spread over a range called the natural width $\Gamma$, which is larger the shorter the life (Sec.~\ref{sec:life}). Energy,
+momentum, angular momentum, electric charge, baryon number and lepton number are conserved in every decay observed so far.
+Flavour, $P$ and $C$ are conserved by the strong and electromagnetic interactions but not by the weak one. The strongest
+interaction that these rules allow dominates the decay and sets the lifetime. The decays studied in this paper are shown in
+Fig.~\ref{fig:feynman}.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[line width=0.7pt,>=Stealth,font=\small,
+  ph/.style={decorate,decoration={snake,amplitude=1.5pt,segment length=5.5pt}},
+  mid/.style={postaction={decorate,decoration={markings,mark=at position 0.56 with {\arrow{Stealth[length=5pt]}}}}}]
+% (a) pi0 -> gamma gamma
+\begin{scope}
+  \node at (1.7,1.75) {(a) $\pi^0\to\gamma\gamma$};
+  \draw[dashed] (-0.7,0) node[left]{$\pi^0$} -- (0.5,0);
+  \fill (0.5,0) circle (2.2pt);
+  \draw[mid] (0.5,0) -- (1.9,0.85); \draw[mid] (1.9,0.85) -- (1.9,-0.85); \draw[mid] (1.9,-0.85) -- (0.5,0);
+  \node at (1.05,0.68) {$q$}; \node at (1.05,-0.7) {$\bar q$};
+  \draw[ph] (1.9,0.85) -- (3.4,0.85) node[right]{$\gamma$};
+  \draw[ph] (1.9,-0.85) -- (3.4,-0.85) node[right]{$\gamma$};
+\end{scope}
+% (b) quarkonium -> e+ e-
+\begin{scope}[xshift=5.9cm]
+  \node at (1.8,1.75) {(b) $J/\psi,\,\Upsilon\to e^+e^-$};
+  \draw[mid] (0,0.85) node[left]{$c$ ($b$)} -- (1.0,0); \draw[mid] (1.0,0) -- (0,-0.85) node[left]{$\bar c$ ($\bar b$)};
+  \draw[ph] (1.0,0) -- node[above=2pt]{$\gamma^*$} (2.5,0);
+  \draw[mid] (2.5,0) -- (3.5,0.85) node[right]{$e^-$}; \draw[mid] (3.5,-0.85) node[right]{$e^+$} -- (2.5,0);
+\end{scope}
+% (c) q qbar -> Z -> e+ e-
+\begin{scope}[xshift=11.6cm]
+  \node at (1.8,1.75) {(c) $q\bar q\to Z\to e^+e^-$};
+  \draw[mid] (0,0.85) node[left]{$q$} -- (1.0,0); \draw[mid] (1.0,0) -- (0,-0.85) node[left]{$\bar q$};
+  \draw[ph] (1.0,0) -- node[above=2pt]{$Z$} (2.5,0);
+  \draw[mid] (2.5,0) -- (3.5,0.85) node[right]{$e^-$}; \draw[mid] (3.5,-0.85) node[right]{$e^+$} -- (2.5,0);
+\end{scope}
+\end{tikzpicture}
+\caption{Lowest-order diagrams of the processes studied in this paper; time runs from left to right. (a)~The quark and antiquark
+of the $\pi^0$ ($u\bar u$ or $d\bar d$) annihilate to two photons. (b)~The heavy quark and antiquark of a $J/\psi$ or
+$\Upsilon$ annihilate to a virtual photon, which becomes an electron pair. (c)~A quark and an antiquark from two colliding
+protons annihilate to a $Z$ boson, which decays to an electron pair; the same diagram with a virtual photon in place of the
+$Z$ gives pairs of any mass.}
+\label{fig:feynman}
+\end{figure*}
+
+\subsection{The neutral pion}
+
+The pions $\pi^+$, $\pi^0$ and $\pi^-$ are the lightest mesons. The neutral one is a mixture of the two light
+quark--antiquark pairs, $(u\bar u-d\bar d)/\sqrt2$, with $J^{PC}=0^{-+}$. Its mass is
+$134.9768\pm0.0005$\,MeV~\cite{pdg}, about 4.6\,MeV below that of the charged pions, which makes it the lightest hadron of all.
+
+This mass explains how the $\pi^0$ decays. No lighter hadron exists, so it has no strong decay. It can decay
+electromagnetically, because its quark and antiquark are of the same flavour and can annihilate to photons. One photon alone
+cannot conserve both energy and momentum. A state of $n$ photons has $C=(-1)^n$ and the $\pi^0$ has $C=+1$, so three
+photons are forbidden and two are allowed. The decay $\pi^0\to\gamma\gamma$ [Fig.~\ref{fig:feynman}(a)] therefore
+dominates, with a branching fraction of 98.8\%; most of the rest is $\pi^0\to e^+e^-\gamma$ (1.2\%), in which one of the
+photons becomes an electron pair~\cite{pdg}.
+
+The mean life is $\tau=(8.43\pm0.13)\times10^{-17}$\,s~\cite{pdg}, typical of an electromagnetic decay. The charged
+pions, which contain two different flavours, can decay only weakly and live for $2.6\times10^{-8}$\,s, more than $10^8$ times
+longer. The two-photon rate can also be calculated from the diagram of Fig.~\ref{fig:feynman}(a), and agrees with the
+measured lifetime to within a few percent~\cite{primex}.
+
+\subsection{The $J/\psi$, the $\Upsilon$ and the $Z$ boson}
+
+Three more neutral particles are relevant to this paper. All of them decay to an electron--positron pair. The $\Upsilon$ and the $Z$
+were discovered as peaks in the mass spectrum of lepton pairs~\cite{herb,ua1}. The $J/\psi$ was found by two experiments at the same time: as a peak
+in the mass of $e^+e^-$ pairs~\cite{aubert}, and as a sharp rise in the rate of $e^+e^-$ annihilation at one beam energy~\cite{augustin}. Table~\ref{tab:particles} lists
+their properties next to those of the $\pi^0$.
+
+\begin{table*}[t]\newfloat
+\caption{Properties of the particles studied in this paper~\cite{pdg}: quark content, spin, parity and charge-conjugation
+parity $J^{PC}$, mass $m_0$, natural width $\Gamma$, mean life $\tau=\hbar/\Gamma$, and branching fraction $\mathcal B$ of the
+decay we use. The $Z$ boson is elementary, and its weak interaction conserves neither $P$ nor $C$, so only its spin is given.}
+\label{tab:particles}
+\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Particle & Content & $J^{PC}$ & $m_0$ & $\Gamma$ & $\tau$ [s] & Decay & $\mathcal B$ [\%] \\
+\midrule
+$\pi^0$ & $(u\bar u-d\bar d)/\sqrt2$ & $0^{-+}$ & 134.9768\,MeV & 7.81\,eV & $8.43\times10^{-17}$ & $\gamma\gamma$ & 98.8 \\
+$J/\psi$ & $c\bar c$ & $1^{--}$ & 3.0969\,GeV & 92.6\,keV & $7.1\times10^{-21}$ & $e^+e^-$ & 5.97 \\
+$\Upsilon(1S)$ & $b\bar b$ & $1^{--}$ & 9.4604\,GeV & 54.0\,keV & $1.2\times10^{-20}$ & $e^+e^-$ & 2.4 \\
+$Z$ & elementary & 1 & 91.188\,GeV & 2.4955\,GeV & $2.6\times10^{-25}$ & $e^+e^-$ & 3.36 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\para{Quarkonium}The $J/\psi$ and the $\Upsilon$ are bound states of a heavy quark and its own antiquark, $c\bar c$ and
+$b\bar b$. Like the levels of an atom, such a pair has a ground state ($1S$) and excited states ($2S$, $3S$, \dots). The
+$J/\psi$ is the $1S$ vector state of $c\bar c$, and the $\psi(2S)$ at 3.686\,GeV is its first excitation. The corresponding
+$b\bar b$ states are the $\Upsilon(1S)$, $\Upsilon(2S)$ and $\Upsilon(3S)$, at 9.46, 10.02 and 10.36\,GeV~\cite{pdg}. All of
+these are too light to break up into two mesons that carry one heavy quark each, which requires 3.73\,GeV for charm and
+10.56\,GeV for bottom. The excited states often decay to a lower state by emitting pions or photons, but in the ground state the heavy pair
+must annihilate. To make hadrons it needs at least three gluons, since one is
+forbidden by colour and two by $C$, and this suppresses the strong decay~\cite{perkins}. As a result these states
+are unusually narrow, and the annihilation to a virtual photon, which has the same $J^{PC}=1^{--}$
+[Fig.~\ref{fig:feynman}(b)], can compete with it and gives an electron pair in 6\% of the $J/\psi$ and 2.4\% of the $\Upsilon(1S)$ decays.
+
+\para{The $Z$ boson}The $Z$ is the neutral carrier of the weak interaction. It couples to all fermions and decays to every
+fermion--antifermion pair except $t\bar t$, which is too heavy: 70\% of the decays are to quarks, 20\% to neutrinos and 10\%
+to charged leptons, of which a third are $e^+e^-$~\cite{pdg}. It is the heaviest particle in Table~\ref{tab:particles} and has many open
+channels, so its lifetime is by far the shortest.
+
+\para{Other sources of electron pairs}In a proton--proton collision an electron pair does not have to come from one of these
+particles. A quark and an antiquark can annihilate to a virtual photon, which gives pairs of any mass, and two
+electrons can come from the decays of two different hadrons. Both give a smooth continuum under the peaks.
+\end{newtext}
+
+\subsection{Lifetime and natural width}\label{sec:life}
+
+\begin{newtext}
+The decay of an unstable particle is random, with a constant probability per unit time. In its rest frame the number of
+particles that survive a time $t$ is
+\begin{equation}
+N(t)=N_0\,e^{-t/\tau},
+\label{eq:decay}
+\end{equation}
+where $\tau$ is the mean life. A particle can decay in several ways, each with its own partial width $\Gamma_i$. The
+total width $\Gamma$ is their sum, the branching fraction of channel $i$ is $\mathcal B_i=\Gamma_i/\Gamma$, and
+\begin{equation}
+\Gamma=\sum_i\Gamma_i=\frac{\hbar}{\tau} .
+\label{eq:gammatau}
+\end{equation}
+Here $\hbar$ is the reduced Planck constant. This is the uncertainty relation between energy and time: a state that lives for a time $\tau$ has a mass that is spread over a
+range of about $\hbar/\tau$. The relation gives two ways of measuring a lifetime~\cite{perkins,das}.
+
+\para{From the decay length}In the laboratory a particle of velocity $\beta$ and Lorentz factor $\gamma$ travels on average
+\begin{equation}
+\ell=\gamma\beta c\tau
+\label{eq:length}
+\end{equation}
+before it decays. If $\ell$ is longer than the precision with which positions are measured, $\tau$ follows from the
+exponential distribution of the decay lengths. This works for weak decays: $\tau=10^{-13}$\,s corresponds to
+$c\tau=30\,\mu$m.
+
+\para{From the width}A state that lives for a much shorter time leaves no measurable path, but its width $\Gamma=\hbar/\tau$ may be
+large enough to be seen in the distribution of its mass. This works for the $Z$ boson, whose width is 2.7\% of its mass.
+
+The $\pi^0$ is a difficult case for both. Its decay length is only $c\tau=25.3$\,nm times $\gamma\beta$, and
+Eq.~\eqref{eq:gammatau} gives its width as
+\begin{equation}
+\Gamma_{\pi^0}=\frac{\hbar}{\tau}=\frac{6.582\times10^{-16}~\text{eV\,s}}{8.43\times10^{-17}~\text{s}}
+=7.81\pm0.12~\text{eV},
+\label{eq:gpi}
+\end{equation}
+which is $6\times10^{-8}$ of its mass. Its lifetime has been measured from the decay length of pions of very high energy, and from
+the rate of the inverse process $\gamma\gamma\to\pi^0$, which is proportional to $\Gamma$~\cite{pdg,primex}.
+\end{newtext}
+
+\subsection{Invariant mass}
+
+\begin{newtext}
+A particle that decays before it can be observed directly is identified by its mass, which is found from its decay products.%
+\end{newtext}
+From here on we use natural units, $c=1$. A particle of energy $E$ and momentum $\vec p$ has the four-momentum $p^\mu=(E,\vec p)$,
+whose norm is the same in every inertial frame and equals the square of the rest mass,
+\begin{equation}
+p^\mu p_\mu = E^2-|\vec p|^2 = m^2 .
+\label{eq:norm}
+\end{equation}
+In a two-body decay $X\to1+2$, four-momentum conservation gives $p_X^\mu=p_1^\mu+p_2^\mu$. Applying
+Eq.~\eqref{eq:norm} to the sum gives the mass of the parent from the daughters alone~\cite{perkins,das},
+\begin{equation}
+\begin{aligned}
+m_X^2 &= (E_1+E_2)^2-|\vec p_1+\vec p_2|^2\\
+&= m_1^2+m_2^2+2\left(E_1E_2-|\vec p_1||\vec p_2|\cos\theta_{12}\right),
+\end{aligned}
+\label{eq:minv}
+\end{equation}
+where $\theta_{12}$ is the opening angle between the daughters.
+
+\new{For the decay $\pi^0\to\gamma\gamma$ the parent $X$ is the pion and the daughters are the two photons.} Photons are massless, so $m_{1,2}=0$ and
+$|\vec p_i|=E_i$, \new{and the pion mass is}
+\begin{equation}
+m_{\gamma\gamma}^2 = 2E_1E_2\left(1-\cos\theta_{12}\right).
+\label{eq:mgg}
+\end{equation}
+\new{The pion} has energy $E=E_1+E_2$ and Lorentz factor $\gamma=E/m$. For a given $E$ the product $E_1E_2$ is largest when
+the photons share the energy equally, so Eq.~\eqref{eq:mgg} gives a smallest possible opening angle~\cite{perkins},
+\begin{equation}
+\sin\frac{\theta_{\min}}{2} = \frac{m}{E} = \frac{1}{\gamma}.
+\label{eq:thetamin}
+\end{equation}
+The photons of \new{a high-energy} pion are therefore nearly collinear, and the angular factor of Eq.~\eqref{eq:mgg} becomes hard
+to measure.
+
+\begin{newtext}
+Calculated for many events, the invariant mass of the true decay products gathers in a peak, a resonance, at the mass of the
+parent, while unrelated pairs are spread smoothly. This is the invariant-mass method~\cite{perkins,das}.
+\end{newtext}
+\new{Besides the discoveries mentioned above,} in 2012 the Higgs boson was observed as a peak in the two-photon and
+four-lepton spectra~\cite{higgs}. Only pairs of opposite charge can come from the decay of a neutral particle.
+
+\subsection{The relativistic Breit--Wigner distribution}\label{sec:bw}
+
+\begin{newtext}
+The shape of the peak follows from the lifetime. In quantum field theory a particle of mass $m_0$ that is produced with
+four-momentum $p$ and then decays contributes a factor $1/(p^2-m_0^2)$, its propagator, to the amplitude of the process. Here
+$p^2=m^2$ is the squared invariant mass of the decay products, which need not equal $m_0^2$. The finite lifetime adds an
+imaginary part, $m_0^2\to m_0^2-im_0\Gamma$, so the amplitude becomes~\cite{griffiths,pdg}
+\begin{equation}
+\mathcal A(m)\propto\frac{1}{m^2-m_0^2+i\,m_0\Gamma}.
+\label{eq:propagator}
+\end{equation}
+The probability is proportional to $|\mathcal A|^2$, which gives the relativistic Breit--Wigner distribution of the mass,
+\begin{equation}
+\begin{aligned}
+f_{\rm BW}(m)&=\frac{k}{\left(m^2-m_0^2\right)^2+m_0^2\Gamma^2},\\
+k&=\frac{2\sqrt2\,m_0\Gamma g}{\pi\sqrt{m_0^2+g}},\qquad g=m_0\sqrt{m_0^2+\Gamma^2},
+\end{aligned}
+\label{eq:bw}
+\end{equation}
+where $k$ normalises it to unit area over $m>0$. The maximum is at $m_0$, and $\Gamma$ is the full width at half
+maximum, up to a correction of relative size $(\Gamma/m_0)^2/8$. We take $\Gamma$ to be constant across the peak. The listed world average of the $Z$ mass, 91.188\,GeV, is defined with a width that
+grows with the mass. For a constant width it is lower by $\Gamma^2/2m_0=0.034$\,GeV~\cite{pdg}.
+
+Close to a narrow peak, $m^2-m_0^2\approx2m_0(m-m_0)$, and Eq.~\eqref{eq:bw} reduces to the non-relativistic form, the
+Lorentzian
+\begin{equation}
+f_{\rm L}(m) = \frac{1}{\pi}\,\frac{\Gamma/2}{(m-m_0)^2+(\Gamma/2)^2} .
+\label{eq:lor}
+\end{equation}
+The same form is obtained from the Fourier transform of an amplitude that decays as $e^{-t/2\tau}$. The two differ by a
+relative amount of order $(m-m_0)/m_0$. The Lorentzian is symmetric, while the relativistic form is higher below the peak and lower
+above it. For the $\pi^0$, the $J/\psi$ and the
+$\Upsilon$, where $\Gamma/m_0$ is $3\times10^{-5}$ or less, they are identical in practice. For the $Z$, where $\Gamma/m_0=2.7\%$, the
+relativistic form is higher by 8\% at 84\,GeV and by 45\% at 60\,GeV. We use the relativistic form, which is valid in all cases.
+
+\para{Resolution}A measured mass differs from the true one by a random error. If the errors follow a distribution $R$, the resolution function, the
+observed distribution is the convolution
+\begin{equation}
+f_{\rm obs}(m)=\int f_{\rm BW}(m')\,R(m-m')\,dm' .
+\label{eq:conv}
+\end{equation}
+The position of the peak still gives the mass, provided that $R$ is centred at zero. The width now has two origins. If $R$ is much narrower than $\Gamma$, the width of the peak is
+$\Gamma$ and gives the lifetime. If $R$ is much wider, the core of the peak has the shape of $R$, and only the long tails of
+$f_{\rm BW}$ could still reveal $\Gamma$. In general the observed width is an upper bound on $\Gamma$, and through Eq.~\eqref{eq:gammatau} it gives a lower bound on $\tau$.
+\end{newtext}
+
+\subsection{Aim of this work}
 
 In this paper we apply the invariant-mass method to two datasets. In the first part we reconstruct the $\pi^0$ mass from
 $10^4$ simulated $\pi^0\to\gamma\gamma$ decays: we measure the mass, propagate the measurement uncertainty of every
 event, and check whether the width of the peak comes from the measurement or from the pion lifetime. In the second part
 we look for peaks in the mass spectrum of electron pairs from proton--proton collisions recorded by ATLAS, measure the
 mass, width and significance of each peak for three levels of electron identification, and only then compare them with
-known particles.
+known particles. \new{Section~\ref{sec:det} describes how electrons and photons are detected and presents the ATLAS detector,
+Sec.~\ref{sec:data} the two datasets, and Sec.~\ref{sec:analysis} the analysis. The results are given in Sec.~\ref{sec:results} and discussed in Sec.~\ref{sec:disc}.}
 
 % =====================================================================================
-\section{Theory}
+\section{Particle detection and the ATLAS detector}\label{sec:det}
 
-\subsection{Invariant mass}
+\subsection{Electrons and photons in matter}
 
-We use natural units, $c=1$. A particle of energy $E$ and momentum $\vec p$ has the four-momentum $p^\mu=(E,\vec p)$,
-whose norm is the same in every inertial frame and equals the square of the rest mass,
-\begin{equation}
-p^\mu p_\mu = E^2-|\vec p|^2 = m^2 .
-\label{eq:norm}
-\end{equation}
-In a two-body decay $P\to1+2$, four-momentum conservation gives $p_P^\mu=p_1^\mu+p_2^\mu$. Applying
-Eq.~\eqref{eq:norm} to the sum gives the mass of the parent from the daughters alone~\cite{perkins,das},
-\begin{equation}
-m_P^2 = m_1^2+m_2^2+2\left(E_1E_2-|\vec p_1||\vec p_2|\cos\theta_{12}\right),
-\label{eq:minv}
-\end{equation}
-where $\theta_{12}$ is the opening angle between the daughters. For two photons, $m_{1,2}=0$ and $|\vec p_i|=E_i$, so
-\begin{equation}
-m_{\gamma\gamma}^2 = 2E_1E_2\left(1-\cos\theta_{12}\right).
-\label{eq:mgg}
-\end{equation}
-The parent has energy $E=E_1+E_2$ and Lorentz factor $\gamma=E/m$. For a given $E$ the product $E_1E_2$ is largest when
-the photons share the energy equally, so Eq.~\eqref{eq:mgg} gives a smallest possible opening angle~\cite{perkins},
-\begin{equation}
-\sin\frac{\theta_{\min}}{2} = \frac{m}{E} = \frac{1}{\gamma}.
-\label{eq:thetamin}
-\end{equation}
-The photons of an energetic pion are therefore nearly collinear, and the angular factor of Eq.~\eqref{eq:mgg} becomes hard
-to measure.
+A detector identifies \new{the products of a decay} by the way they interact with matter~\cite{das,kleinknecht}. A charged
+particle ionises a tracking detector along its path, and the curvature of the track in a magnetic field gives its momentum.
+\new{A photon has no charge and leaves no track.}
 
-\subsection{Natural width and line shape}
+\begin{newtext}
+At high energy electrons and photons lose their energy in a different way~\cite{pdg,kleinknecht}. An electron that is
+deflected by the field of a nucleus radiates photons (bremsstrahlung), and on average keeps a fraction $1/e$ of its energy after one radiation length $X_0$ of material,
+0.56\,cm in lead. A photon of high energy turns into an $e^+e^-$ pair in the field of a nucleus, with a mean free path of
+$\frac97X_0$. The two processes feed each other: the electron radiates photons, the photons produce pairs, and the pairs radiate
+again. The number of particles in this electromagnetic shower grows until their energy is too low to radiate, and a calorimeter of about 20 radiation
+lengths absorbs almost all of it.
+\end{newtext}%
+Electrons and photons are \new{therefore} absorbed in an electromagnetic calorimeter, which measures their energy; a photon
+differs from an electron by the absence of a track. \new{Hadrons deposit their energy through nuclear interactions, in
+showers that are wider and deeper. The number of particles in a shower is proportional to the energy $E$ and fluctuates, so the relative
+resolution of a calorimeter improves with energy,
+\begin{equation}
+\frac{\sigma_E}{E}=\frac{s_1}{\sqrt{E}}\oplus s_0,
+\label{eq:calo}
+\end{equation}
+where $\oplus$ is a sum in quadrature, $s_1$ describes the fluctuations and $s_0$ the non-uniformity of the detector.}
 
-A state of mean life $\tau$ decays as $|\psi(t)|^2\propto e^{-t/\tau}$. The Fourier transform of this amplitude is a
-distribution of masses of Breit--Wigner form~\cite{perkins,das},
-\begin{equation}
-f_{\rm BW}(m) = \frac{1}{\pi}\,\frac{\Gamma/2}{(m-m_0)^2+(\Gamma/2)^2},\qquad \Gamma=\frac{\hbar}{\tau},
-\label{eq:bw}
-\end{equation}
-where $m_0$ is the central mass and $\Gamma$ the full width at half maximum. For the $\pi^0$, $\hbar=6.582\times10^{-16}$\,eV\,s
-gives
-\begin{equation}
-\Gamma_{\pi^0} = 7.81\pm0.12~\text{eV}.
-\label{eq:gpi}
-\end{equation}
-The $J/\psi$ and $\Upsilon(1S)$, whose strong decays are suppressed, have $\Gamma=92.6$\,keV and 54.0\,keV, while the $Z$
-boson has $\Gamma_Z=2.4955$\,GeV~\cite{pdg}. A real measurement also has a finite resolution, which broadens the peak.
-When the resolution is much larger than $\Gamma$, the observed width is set by the measurement and the line shape tells
-us nothing about the lifetime.
+\subsection{The ATLAS detector}\label{sec:atlas}
 
-\subsection{Per-event uncertainty of $m_{\gamma\gamma}$}
-
-A number written with a fixed number of significant digits carries a rounding error that is spread uniformly over
-one unit $u$ of its last digit. Its standard deviation is~\cite{barlow}
-\begin{equation}
-\sigma_v=\frac{u(v)}{\sqrt{12}},\qquad u(v)=10^{\lfloor\log_{10}|v|\rfloor-5},
-\label{eq:round}
-\end{equation}
-where the second expression holds for a value $v$ written with six significant digits.
-Writing $c\equiv\cos\theta_{12}$, linear propagation of independent uncertainties through Eq.~\eqref{eq:mgg}
-gives~\cite{barlow}
-\begin{equation}
-\left(\frac{\sigma_m}{m}\right)^2 = \frac14\left[\left(\frac{\sigma_{E_1}}{E_1}\right)^2+\left(\frac{\sigma_{E_2}}{E_2}\right)^2
-+\left(\frac{\sigma_c}{1-c}\right)^2\right].
-\label{eq:sigm}
-\end{equation}
-In our measurement (Sec.~\ref{sec:setup1}) the pion decays at $(0,0,Z)$ and the photons hit the plane $z=0$ at
-$(x_i,y_i,0)$. The unit vector from the decay point to photon $i$ is therefore $\hat r_i=(x_i,y_i,-Z)/L_i$ with
-$L_i=\sqrt{x_i^2+y_i^2+Z^2}$, and
-\begin{equation}
-c=\hat r_1\cdot\hat r_2=\frac{x_1x_2+y_1y_2+Z^2}{L_1L_2}.
-\label{eq:cos}
-\end{equation}
-Only $x_i$ and $y_i$ carry an uncertainty, and differentiating Eq.~\eqref{eq:cos} gives
-\begin{equation}
-\begin{aligned}
-\frac{\partial c}{\partial x_1}&=\frac{1}{L_1}\left(\frac{x_2}{L_2}-c\,\frac{x_1}{L_1}\right),&
-\frac{\partial c}{\partial y_1}&=\frac{1}{L_1}\left(\frac{y_2}{L_2}-c\,\frac{y_1}{L_1}\right),\\
-\frac{\partial c}{\partial x_2}&=\frac{1}{L_2}\left(\frac{x_1}{L_1}-c\,\frac{x_2}{L_2}\right),&
-\frac{\partial c}{\partial y_2}&=\frac{1}{L_2}\left(\frac{y_1}{L_1}-c\,\frac{y_2}{L_2}\right).
-\end{aligned}
-\label{eq:dcxy}
-\end{equation}
-Treating the four rounding errors as independent, the uncertainty of the cosine is
-\begin{equation}
-\sigma_c^2=\sum_{q\in\{x_1,y_1,x_2,y_2\}}\left(\frac{\partial c}{\partial q}\right)^2\sigma_q^2 .
-\label{eq:sigc}
-\end{equation}
-This enters Eq.~\eqref{eq:sigm} divided by $1-c$, which goes to zero for collinear photons. The angular term therefore
-grows as $\cot(\theta_{12}/2)$ and diverges as $\theta_{12}\to0$ [Eq.~\eqref{eq:thetamin}].
-
-\subsection{Combining events}
-
-When each event $i$ has its own known uncertainty $\sigma_i$, the minimum-variance estimate of $m_0$ is the weighted
-mean~\cite{barlow}
-\begin{equation}
-\hat m_0=\frac{\sum_i w_im_i}{\sum_i w_i},\quad \sigma_{\hat m_0}=\Big(\sum_i w_i\Big)^{-1/2},\quad w_i=\sigma_i^{-2}.
-\label{eq:wmean}
-\end{equation}
-Poorly measured events get a small weight, so they barely move the result.
-
-\subsection{Dielectron invariant mass}
+ATLAS \new{(A Toroidal LHC ApparatuS)} is one of the two general-purpose detectors at the LHC, a cylinder built around the beam~\cite{atlasdet}. Moving
+outward from the collision point, the inner detector reconstructs charged tracks in a 2\,T solenoidal field, the
+electromagnetic and hadronic calorimeters measure the energies of electrons, photons and hadrons, and the muon
+spectrometer measures muons.
 
 ATLAS describes each electron by its transverse momentum $p_T$, the momentum component perpendicular to the beam, its
 azimuthal angle $\phi$ around the beam, and its pseudorapidity $\eta=-\ln\tan(\theta/2)$, where $\theta$ is the polar
@@ -215,19 +432,201 @@ angle from the beam axis~\cite{atlasdet}. Since $\sinh\eta=\cot\theta$, the Cart
 p_x=p_T\cos\phi,\qquad p_y=p_T\sin\phi,\qquad p_z=p_T\sinh\eta,
 \label{eq:pxyz}
 \end{equation}
-and the energy is $E=\sqrt{|\vec p|^2+m_e^2}$. The invariant mass of a pair follows from Eq.~\eqref{eq:norm} applied to
-the sum of the two four-momenta,
+and the energy is $E=\sqrt{|\vec p|^2+m_e^2}$.
+
+\new{The inner detector covers the region $|\eta|<2.5$ with silicon pixels, silicon strips and, up to $|\eta|=2.0$, gas-filled straw tubes. The electromagnetic calorimeter is made of lead absorbers in liquid argon and is more than 22$X_0$
+thick. Its design resolution is $s_1=10\%$ and $s_0=0.7\%$ in Eq.~\eqref{eq:calo}, with $E$ in GeV.}
+
+\begin{newtext}
+\para{Regions of the calorimeter}The pseudorapidity tells which part of the calorimeter an electron crosses (Fig.~\ref{fig:regions}). At $\eta=0$ it flies at right angles to the beam, and the
+larger $|\eta|$ is, the closer it flies to the beam. The electromagnetic calorimeter has a barrel, a cylinder around the beam, and two end-caps, discs that close the cylinder on both sides. We
+call $|\eta|<1.37$ ($\theta>28.5^\circ$) the barrel, $|\eta|>1.52$ ($\theta<24.7^\circ$) the end-caps, and $1.37<|\eta|<1.52$, where one part ends and the other begins, the transition region.
+
+The energy is not measured equally well in the three regions. An electron loses energy in the material that it crosses before the calorimeter, and the amount of this material depends on
+$\eta$. It is largest in the transition region, between 5 and almost 10$X_0$~\cite{atlascalib}. The calibration, which turns the signal into an energy, also depends on $\eta$~\cite{atlascalib}. For electrons, whose own mass is negligible,
+Eq.~\eqref{eq:minv} gives a mass proportional to $\sqrt{E_1E_2}$: if both energies are measured 1\% too low, the mass is 1\% too low, and if only one of them is, the mass is 0.5\% too low. The same particle can therefore appear at slightly
+different masses in different regions, although its true mass is always the same.
+\end{newtext}
+
+\begin{figure}[t]\newfloat
+\centering
+\includegraphics[width=\columnwidth]{figures/detector_regions.pdf}
+\caption{Regions of the ATLAS electromagnetic calorimeter, in a quarter of a cut along the beam (simplified, with sizes from Ref.~\cite{atlasdet}). Lines: directions of constant $\eta$ from the collision point (black dot). Grey: the
+transition region, $1.37<|\eta|<1.52$, where electrons cross the edge of the barrel and of the end-cap.}
+\label{fig:regions}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/pion_geometry.pdf}
+\caption{Geometry of the simulated $\pi^0\to\gamma\gamma$ measurement, drawn for the third event of the dataset.
+(a)~Three-dimensional view: the pion (black arrow) decays at $(0,0,h)$, $h=20$\,cm above the detector plane (grey);
+photon~1 (orange, solid) and photon~2 (blue, dashed) are recorded at the crosses, $(x_i,y_i,0)$, with energies $E_1$ and $E_2$. (b)~The
+same event in the plane containing both photons, with the opening angle $\theta_{12}$, the formulas used to reconstruct the
+invariant mass, and the values obtained for this event.}
+\label{fig:geom}
+\end{figure*}
+
+\subsection{Electron reconstruction and identification}\label{sec:eid}
+
+An electron is reconstructed from an inner-detector track matched to an energy cluster in the electromagnetic calorimeter,
+so the electron analysis in this paper relies on these two subsystems. \new{The energy
+of the electron is measured mainly by the calorimeter and its direction by the track~\cite{atlasel}.} \new{Hadrons can imitate this signature, and are
+rejected by three identification levels: Loose, Medium and Tight.} Tighter levels place stricter requirements on the match
+between track and cluster and on the shape of the shower: they reject more misidentified hadrons, at the cost of a lower
+efficiency for real electrons~\cite{atlasel}.
+
+\new{Two detector effects matter for the mass of an electron pair. First,} electrons radiate photons in the detector
+material \new{before they reach the calorimeter. Energy that is not collected in the same cluster is lost}, which adds a tail on the low-mass side of the
+peak~\cite{atlascalib}. \new{Second, the charge is measured from the direction of the curvature. A radiated photon that converts to an $e^+e^-$ pair
+can lead to a track with the wrong sign, so a small fraction of the true pairs appear as same-charge pairs.
+
+One more effect does not come from the detector. An electron can radiate a photon already in the decay itself (final-state radiation). If this photon is not collected with the electron, the measured mass is again too low.}
+
+% =====================================================================================
+\section{Data}\label{sec:data}
+
+\new{We were given two data files, one simulated and one recorded by ATLAS;} no equipment was operated.
+
+\subsection{Part 1: simulated $\pi^0\to\gamma\gamma$ decays}\label{sec:setup1}
+
+The geometry of the simulated measurement is shown in Fig.~\ref{fig:geom}. Each neutral pion decays at
+$\vec r_0=(0,0,h)$, a height $h=20$\,cm above a detector plane at $z=0$. Each photon travels in a straight line to the
+plane, where its impact point $(x_i,y_i,0)$ and its energy $E_i$ are recorded. \new{We assume that the simulation has no flight path, so that the pion decays where it is
+injected. For the median energy of the sample, \PiEnergyMedian\,MeV, a real pion would travel only 0.1\,$\mu$m [Eq.~\eqref{eq:length}], but \PiHighE{} of
+the pions have more than 10\,GeV, and the highest energy, $6\times10^{18}$\,eV, would correspond to 1\,km. We
+test this assumption in Sec.~\ref{sec:results}.}
+
+The simulated sample is a text file, provided with the course, with $10^4$ decays, one per line. Each line holds seven
+numbers, $(h,x_1,y_1,x_2,y_2,E_1,E_2)$, with positions in cm and energies in eV, and in every event both photons reach the
+plane. All values are written with six significant digits, and $h$ is the integer 20 in every event. The values are
+not smeared to imitate the resolution of a detector, so the only measurement uncertainty is the rounding of each stored number.
+
+\subsection{Part 2: ATLAS dielectron data}
+
+The ATLAS file we were given has \AtlasEvents{} proton--proton collision events, each with between 2 and \AtlasMaxEl{}
+electron candidates, \AtlasElectrons{} in total. For every candidate it lists $p_T$, $\eta$, $\phi$, the charge, and three
+flags that tell whether the candidate passes the Loose, Medium and Tight identification levels
+\new{(Sec.~\ref{sec:eid})}. The levels are nested: all candidates pass Loose, \AtlasElMedium{} pass Medium and \AtlasElTight{} pass Tight. \new{The transverse momenta
+range from 0.03 to 841\,GeV, and $|\eta|<2.6$. We applied no cuts on $p_T$ or $\eta$. The few candidates with $p_T$ well below 1\,GeV cannot be well-measured electrons,
+but none of them passes Tight, where the lowest $p_T$ is 1.07\,GeV. The file does not state the collision energy, the data-taking period or the trigger, the online selection that
+decides which events are recorded.}
+
+% =====================================================================================
+\section{Data analysis}\label{sec:analysis}
+
+\new{In both parts the analysis follows the same plan: calculate the invariant mass of every candidate pair, estimate the
+uncertainty, extract the mass and the width of each peak, and compare the width with its two possible origins, the resolution and
+the natural width. All widths are compared as full widths at half maximum (FWHM).} All
+analysis scripts are available at \url{https://github.com/tauly420/Lab-C-particle}, and \new{every result} in this
+paper is produced by them.
+
+\subsection{Statistical methods}\label{sec:stat}
+
+\para{Propagation of uncertainties}\new{If a quantity $y$ is calculated from independent measurements $q$ with standard
+deviations $\sigma_q$, then to first order~\cite{barlow}
 \begin{equation}
-m_{ee}^2=(E_1+E_2)^2-|\vec p_1+\vec p_2|^2 .
-\label{eq:mee}
+\sigma_y^2=\sum_q\left(\frac{\partial y}{\partial q}\right)^2\sigma_q^2 .
+\label{eq:prop}
+\end{equation}}%
+
+\para{Combining events}When each event $i$ has its own known uncertainty $\sigma_i$, the minimum-variance estimate of $m_0$
+is the weighted mean~\cite{barlow}
+\begin{equation}
+\hat m_0=\frac{\sum_i w_im_i}{\sum_i w_i},\quad \sigma_{\hat m_0}=\Big(\sum_i w_i\Big)^{-1/2},\quad w_i=\sigma_i^{-2}.
+\label{eq:wmean}
 \end{equation}
-Only pairs of opposite charge can come from the decay of a neutral particle.
+Poorly measured events get a small weight, so they barely move the result.
 
-\subsection{Resonance line shape and fit}
+\para{Fits}\new{A function $f(m)$ is fitted to a histogram by minimising}
+\begin{equation}
+\chi^2=\sum_j\frac{\left[n_j-f(m_j)\right]^2}{n_j},
+\label{eq:chi2}
+\end{equation}
+where $n_j$ is the number of \new{events} in bin $j$, $m_j$ is the centre of that bin, and $\sqrt{n_j}$ is the Poisson uncertainty
+of $n_j$~\cite{barlow}. When the minimum $\chi^2$ exceeds the number of degrees of freedom $\nu$, the parameter
+uncertainties are multiplied by $\sqrt{\chi^2/\nu}$~\cite{pdg}. The quality of each fit is also quoted as its
+$p$-value, the probability of obtaining a $\chi^2$ at least as large as the observed one with $\nu$ degrees of freedom if
+the model were correct~\cite{barlow}.
 
-In a mass window around a resonance the pairs are of two kinds: pairs from the decay of the resonance, which form the
-peak, and unrelated pairs and misidentified hadrons, which form a smooth background that falls with mass. We model the
-number of pairs in a bin of width $\Delta m$ as
+\para{Significance}To decide whether a peak is real we use the test of the Higgs-boson discovery~\cite{higgs}. We compare two predictions for the counts $n_j$: background only, $B_j$, and signal plus background, $f_j$\new{, each fitted to the data}. For
+Poisson-distributed counts the comparison is
+\begin{equation}
+q_0=2\sum_j\left[n_j\ln\frac{f_j}{B_j}-(f_j-B_j)\right],
+\label{eq:q0}
+\end{equation}
+which grows as the data favour the peak. \new{It is twice the logarithm of the ratio of the two Poisson likelihoods $\mathcal L$, where a likelihood is
+the probability of the observed counts if the model is correct. We translate it to the number $\mathcal Z$ of standard deviations of a Gaussian that has the same
+probability. If the only free parameter of the peak is its size, $\mathcal Z=\sqrt{q_0}$~\cite{cowan}. Our peaks have three free parameters, the size, the mass and the width, so we treat $q_0$ as a $\chi^2$ with three degrees of
+freedom, which lowers $\mathcal Z$ a little. This is an approximation, because the mass and the width have no meaning when there is no peak. It slightly overestimates small significances, and makes no difference to large ones.} As in
+Ref.~\cite{higgs}, \new{$\mathcal Z>3$} is called evidence and \new{$\mathcal Z>5$} an observation.
+
+\para{Comparison with known masses}A measured mass $m\pm\sigma_m$ is compared with its world average
+$m_{\rm PDG}\pm\sigma_{\rm PDG}$, \new{published by the Particle Data Group (PDG)}~\cite{pdg}, by the number of standard deviations between them,
+\begin{equation}
+n_\sigma=\frac{|m-m_{\rm PDG}|}{\sqrt{\sigma_m^2+\sigma_{\rm PDG}^2}} .
+\label{eq:nsigma}
+\end{equation}
+Values of $n_\sigma$ up to about 2 mean that the two agree within their uncertainties. \new{We fit with a constant width, so for the $Z$ we use the world average for a constant width (Sec.~\ref{sec:bw}), \ZPDG\,GeV.}
+
+\subsection{Part 1: mass and width of the $\pi^0$}\label{sec:an1}
+
+\para{Invariant mass}The unit vector from the decay point to photon $i$ is $\hat r_i=(x_i,y_i,-h)/L_i$ with $L_i=\sqrt{x_i^2+y_i^2+h^2}$, \new{so the opening angle of Eq.~\eqref{eq:mgg} is given by}
+\begin{equation}
+\kappa\equiv\cos\theta_{12}=\hat r_1\cdot\hat r_2=\frac{x_1x_2+y_1y_2+h^2}{L_1L_2}.
+\label{eq:cos}
+\end{equation}
+
+\para{Uncertainty of each event}A number written with a fixed number of significant digits carries a rounding error that is
+spread uniformly over one unit $u$ of its last digit. Its standard deviation is~\cite{barlow}
+\begin{equation}
+\sigma_v=\frac{u(v)}{\sqrt{12}},\qquad u(v)=10^{\lfloor\log_{10}|v|\rfloor-5},
+\label{eq:round}
+\end{equation}
+where the second expression holds for a value $v$ written with six significant digits. Linear propagation of independent uncertainties
+\new{[Eq.~\eqref{eq:prop}]} through Eq.~\eqref{eq:mgg} gives
+\begin{equation}
+\left(\frac{\sigma_m}{m}\right)^2 = \frac14\left[\left(\frac{\sigma_{E_1}}{E_1}\right)^2+\left(\frac{\sigma_{E_2}}{E_2}\right)^2
++\left(\frac{\sigma_\kappa}{1-\kappa}\right)^2\right].
+\label{eq:sigm}
+\end{equation}
+Only $x_i$ and $y_i$ carry an uncertainty, and differentiating Eq.~\eqref{eq:cos} gives
+\begin{equation}
+\begin{aligned}
+\frac{\partial\kappa}{\partial x_1}&=\frac{1}{L_1}\left(\frac{x_2}{L_2}-\kappa\,\frac{x_1}{L_1}\right),&
+\frac{\partial\kappa}{\partial y_1}&=\frac{1}{L_1}\left(\frac{y_2}{L_2}-\kappa\,\frac{y_1}{L_1}\right),\\
+\frac{\partial\kappa}{\partial x_2}&=\frac{1}{L_2}\left(\frac{x_1}{L_1}-\kappa\,\frac{x_2}{L_2}\right),&
+\frac{\partial\kappa}{\partial y_2}&=\frac{1}{L_2}\left(\frac{y_1}{L_1}-\kappa\,\frac{y_2}{L_2}\right).
+\end{aligned}
+\label{eq:dcxy}
+\end{equation}
+Treating the four rounding errors as independent, the uncertainty of the cosine is
+\begin{equation}
+\sigma_\kappa^2=\sum_{q\in\{x_1,y_1,x_2,y_2\}}\left(\frac{\partial\kappa}{\partial q}\right)^2\sigma_q^2 .
+\label{eq:sigc}
+\end{equation}
+This enters Eq.~\eqref{eq:sigm} divided by $1-\kappa$, which goes to zero for collinear photons. The angular term therefore
+grows as $\cot(\theta_{12}/2)$ and diverges as $\theta_{12}\to0$ [Eq.~\eqref{eq:thetamin}]. We checked the resulting
+per-event uncertainty $\sigma_i$ by re-rounding all inputs 200 times with random uniform errors and recomputing the mass.
+
+\para{Mass and width}\new{The $\pi^0$ mass is the weighted mean of all events, Eq.~\eqref{eq:wmean}.} Events with $\sigma_i$
+larger than 50 times the median, in which the photons are nearly collinear, were left out. \new{We
+repeated the calculation with other cuts to check that this choice does not affect the result.} \new{To find the shape of the peak that
+rounding alone produces, we collected the shifts of the mass in the 200 re-roundings of all the events. This gives a prediction with no free parameters, which we compared
+with the data and with the natural line shape.}
+
+\subsection{Part 2: resonances in the dielectron spectrum}\label{sec:an2}
+
+\para{Electron pairs}The momentum of each candidate was computed from Eq.~\eqref{eq:pxyz}. All pairs of candidates within an
+event were formed, $N_e(N_e-1)/2$ pairs for an event with $N_e$ candidates, and the invariant mass \new{$m_{ee}$} of each pair was
+computed from Eq.~\eqref{eq:minv}. A pair was assigned to an identification level if both of its electrons pass that level.
+Selecting opposite-charge pairs gives \AtlasPairsLoose, \AtlasPairsMedium{} and \AtlasPairsTight{} pairs at the Loose,
+Medium and Tight levels. The \AtlasSameTight{} same-charge Tight pairs were kept as a control sample, in which a neutral
+particle cannot appear\new{, unless one charge was measured wrongly}.
+
+\para{Fit model}In a mass window around a resonance the pairs are of two kinds: pairs from the decay of the resonance, which
+form the peak, and unrelated pairs and misidentified hadrons, which form a smooth background that falls with mass. We model
+the number of pairs in a bin of width $\Delta m$ as
 \begin{equation}
 \begin{aligned}
 f(m) &= N_s\,\Delta m\,f_{\rm BW}(m;m_0,\Gamma)+B(m),\\
@@ -235,134 +634,89 @@ B(m) &= a\,e^{-b(m-m_c)},
 \end{aligned}
 \label{eq:model}
 \end{equation}
-that is, the Lorentzian (Breit--Wigner) line shape of Eq.~\eqref{eq:bw} on top
-of an exponential background centred on the window centre $m_c$. Here $N_s$ is the number of signal pairs, $m_0$ the mass
-and $\Gamma$ the full width at half maximum of the peak. The fitted $\Gamma$ includes the detector resolution, so it
-is an upper bound on the natural width. In addition, electrons lose energy by radiating photons in the detector material,
-which adds a tail on the low-mass side of the peak~\cite{atlascalib}.
+that is, the \new{relativistic Breit--Wigner distribution} of Eq.~\eqref{eq:bw} on top of an exponential background centred
+on the window centre $m_c$. Here $N_s$ is the \new{area of the peak}, $m_0$ the mass and $\Gamma$ the full width at half
+maximum of the peak. The fitted $\Gamma$ includes the detector resolution, so it is an upper bound on the natural width.
 
-The fit is done in two steps. First, $B(m)$ is fitted to the sidebands, the regions on both sides of the peak that
+The fit is done in two steps\new{, and the background always comes first}. First, $B(m)$ is fitted to the sidebands, the regions on both sides of the peak that
 contain no signal. Second, with $a$ and $b$ fixed, Eq.~\eqref{eq:model} is fitted in the region of the peak with $N_s$,
-$m_0$ and $\Gamma$ free. Both steps minimise
-\begin{equation}
-\chi^2=\sum_j\frac{\left[n_j-f(m_j)\right]^2}{n_j},
-\label{eq:chi2}
-\end{equation}
-where $n_j$ is the number of pairs in bin $j$, $m_j$ is the centre of that bin, and $\sqrt{n_j}$ is the Poisson uncertainty
-of $n_j$~\cite{barlow}. When the minimum $\chi^2$ exceeds the number of degrees of freedom $\nu$, the parameter
-uncertainties are multiplied by $\sqrt{\chi^2/\nu}$~\cite{pdg}. The quality of each fit is also quoted as its
-$p$-value, the probability of obtaining a $\chi^2$ at least as large as the observed one with $\nu$ degrees of freedom if
-the model were correct~\cite{barlow}.
+$m_0$ and $\Gamma$ free. Both steps minimise \new{the $\chi^2$ of Eq.~\eqref{eq:chi2}. In this order the shape that we assume for the peak cannot change the background.}
 
-\subsection{Significance and comparison with known masses}
-
-To decide whether a peak is real we use the test of the Higgs-boson discovery~\cite{higgs}. In the peak region we compare
-two predictions for the counts $n_j$: background only, $B_j=B(m_j)$, and signal plus background, $f_j=f(m_j)$ of
-Eq.~\eqref{eq:model}. For Poisson-distributed counts the comparison is
-\begin{equation}
-q_0=2\sum_j\left[n_j\ln\frac{f_j}{B_j}-(f_j-B_j)\right],
-\label{eq:q0}
-\end{equation}
-which grows as the data favour the peak, and the significance of the peak is $Z=\sqrt{q_0}$ standard deviations. As in
-Ref.~\cite{higgs}, $Z>3$ is called evidence and $Z>5$ an observation. Unlike Ref.~\cite{higgs}, our background is fixed by
-the sidebands rather than fitted together with the signal.
-
-A measured mass $m\pm\sigma_m$ is compared with its world average $m_{\rm PDG}\pm\sigma_{\rm PDG}$~\cite{pdg} by the
-number of standard deviations between them,
-\begin{equation}
-n_\sigma=\frac{|m-m_{\rm PDG}|}{\sqrt{\sigma_m^2+\sigma_{\rm PDG}^2}} .
-\label{eq:nsigma}
-\end{equation}
-Values of $n_\sigma$ up to about 2 mean that the two agree within their uncertainties.
-
-% =====================================================================================
-\section{Experimental setup and data}
-
-Both parts of this work analyse recorded data files; no equipment was operated. All analysis scripts are available
-at \url{https://github.com/tauly420/Lab-C-particle}, and every figure and number in this paper is produced by them.
-
-\subsection{Part 1: simulated $\pi^0\to\gamma\gamma$ decays}\label{sec:setup1}
-
-The geometry of the simulated measurement is shown in Fig.~\ref{fig:geom}. Each neutral pion decays at
-$\vec r_0=(0,0,Z)$, a height $Z=20$\,cm above a detector plane at $z=0$. Each photon travels in a straight line to the
-plane, where its impact point $(x_i,y_i,0)$ and its energy $E_i$ are recorded, so that its direction is
-$\hat r_i=(x_i,y_i,-Z)/L_i$. We take the decay point to be the injection point: the mean decay length
-$\gamma\beta c\tau$, with $c\tau=25.3$\,nm~\cite{pdg}, is 0.1\,$\mu$m for the median pion energy of the sample.
-
-The simulated sample is a text file, provided with the course, with $10^4$ decays, one per line. Each line holds seven
-numbers, $(Z,x_1,y_1,x_2,y_2,E_1,E_2)$, with positions in cm and energies in eV, and in every event both photons reach the
-plane. All values are written with six significant digits, and $Z$ is the integer 20 in every event. The values are
-not smeared to imitate the resolution of a detector, so the only measurement uncertainty is the rounding of each stored
-number, with the standard deviation of Eq.~\eqref{eq:round}. This enters Eqs.~\eqref{eq:sigm} and \eqref{eq:sigc}. We
-checked the resulting per-event uncertainty $\sigma_i$ by re-rounding all inputs 200 times with random uniform errors and
-recomputing the mass. Events with $\sigma_i$ larger than 50 times the median, in which the photons are nearly collinear,
-were left out of the combined fits.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.94\textwidth]{figures/pion_geometry.pdf}
-\caption{Geometry of the simulated $\pi^0\to\gamma\gamma$ measurement, drawn for the third event of the dataset.
-(a)~Three-dimensional view: the pion (black arrow) decays at $(0,0,Z)$, $Z=20$\,cm above the detector plane (grey);
-photon~1 (orange, solid) and photon~2 (blue, dashed) are recorded at the crosses with energies $E_1$ and $E_2$. (b)~The
-same event in the plane containing both photons, with the opening angle $\theta_{12}$, the formulas used to reconstruct the
-invariant mass, and the values obtained for this event.}
-\label{fig:geom}
-\end{figure*}
-
-\subsection{Part 2: ATLAS dielectron data}
-
-The ATLAS file we were given has \AtlasEvents{} proton--proton collision events, each with between 2 and \AtlasMaxEl{}
-electron candidates, \AtlasElectrons{} in total. For every candidate it lists $p_T$, $\eta$, $\phi$, the charge, and three
-flags that tell whether the candidate passes the Loose, Medium and Tight identification levels. Tighter levels place
-stricter requirements on the match between track and cluster and on the shape of the shower: they reject more
-misidentified hadrons, at the cost of a lower efficiency for real electrons~\cite{atlasel}. The levels are nested: all
-candidates pass Loose, \AtlasElMedium{} pass Medium and \AtlasElTight{} pass Tight.
-
-The momentum of each candidate was computed from Eq.~\eqref{eq:pxyz}. All pairs of candidates within an event were
-formed, $n(n-1)/2$ pairs for an event with $n$ candidates, and the invariant mass of each pair was computed from
-Eq.~\eqref{eq:mee}. A pair was assigned to an identification level if both of its electrons pass that level. Selecting
-opposite-charge pairs gives \AtlasPairsLoose, \AtlasPairsMedium{} and \AtlasPairsTight{} pairs at the Loose, Medium and
-Tight levels. The \AtlasSameTight{} same-charge Tight pairs were kept as a control sample, in which a neutral particle
-cannot appear.
-
-The fit of Eq.~\eqref{eq:model} was applied to three mass windows around the three peaks seen in the spectrum
-(Fig.~\ref{fig:spectrum}): \JpsiWinLo--\JpsiWinHi\,GeV, \UpsWinLo--\UpsWinHi\,GeV and \ZWinLo--\ZWinHi\,GeV. The
+\para{Mass windows}The fit of Eq.~\eqref{eq:model} was applied to three mass windows around the three peaks seen in the
+spectrum: \new{(a)}~\JpsiWinLo--\JpsiWinHi\,GeV, \new{(b)}~\UpsWinLo--\UpsWinHi\,GeV and \new{(c)}~\ZWinLo--\ZWinHi\,GeV. The
 background was fitted to the sidebands, the parts of each window outside \JpsiSigLo--\JpsiSigHi\,GeV,
-\UpsSigLo--\UpsSigHi\,GeV and \ZSigLo--\ZSigHi\,GeV, and the Lorentzian in the peak regions \JpsiPeakLo--\JpsiPeakHi\,GeV,
-\UpsPeakLo--\UpsPeakHi\,GeV and \ZPeakLo--\ZPeakHi\,GeV. The excluded signal regions were chosen by eye on the Tight
+\UpsSigLo--\UpsSigHi\,GeV and \ZSigLo--\ZSigHi\,GeV, and the \new{Breit--Wigner} in the peak regions
+\JpsiPeakLo--\JpsiPeakHi\,GeV, \UpsPeakLo--\UpsPeakHi\,GeV and \ZPeakLo--\ZPeakHi\,GeV. The excluded signal regions were
+chosen by eye on the Tight
 spectrum, so that they contain every bin that lies visibly above the falling continuum, with a margin beyond the visible
-tails of the peak; the region of the first window extends to 3.9\,GeV so that a possible $\psi(2S)$ near 3.7\,GeV cannot
+tails of the peak; the region of window (a) extends to 3.9\,GeV so that a possible $\psi(2S)$ near 3.7\,GeV cannot
 enter the background fit. What remains on each side, 0.4--0.5, 1.3--1.5 and 12\,GeV wide, or 13 to 24 bins, are the
 sidebands. They were not tuned to minimise $\chi^2$, which would favour the narrowest sidebands rather than the correct
 ones. Instead, the fits were repeated with the signal regions changed to 2.5--4.0, 8.0--11.3 and 76--104\,GeV, and the
 resulting shifts are part of the systematic uncertainty. The starting value of each mass in the fit was the bin with the
-largest excess above the background, so the known masses of particles were not used at any stage of the fit. The same
+largest excess above the background, so the known masses of particles were not used \new{in the two-step fits, apart from the limit of 3.9\,GeV above}. The same
 regions were used for the three identification levels. The Tight selection, which has the least background, is used for
 the main results.
 
-The bin widths were found by trial and error. Starting from wide bins, we made them narrower until each peak spanned
-about ten bins, and stopped before the counts in neighbouring bins fluctuated so much that the shape of the peak was lost.
-This gives \JpsiBin\,MeV, \UpsBin\,MeV and 0.5\,GeV, or about 8, 11 and 13 bins across the full width of the three peaks.
-The effect of this choice is included in the systematic uncertainty by repeating the fits with bins half and twice as
-wide.
+\para{Bin widths}The bin widths are \JpsiBin\,MeV, \UpsBin\,MeV and 0.5\,GeV, or about 8, 11 and 13 bins across the full width of the three
+peaks: narrow enough to show the shape, and wide enough that the counts do not fluctuate too much. The systematic uncertainty includes bins half and twice as wide.
+
+\begin{newtext}
+\para{Number of signal pairs}The number of signal pairs is counted directly, as the excess over the background in the signal region between the sidebands,
+\begin{equation}
+N_{\rm exc}=\sum_{j\,\in\,\rm signal}\left[n_j-B(m_j)\right].
+\label{eq:nexc}
+\end{equation}
+We use it instead of the area $N_s$, because the area includes the long tails of the Breit--Wigner even where the data do not follow them.
+
+\para{Significance}The question here is whether the background alone could describe the data, so in this test, unlike in the measurement of the masses, the background cannot be held fixed. For Eq.~\eqref{eq:q0} we
+fitted the whole window twice, once with $B(m)$ alone and once with Eq.~\eqref{eq:model}, with all the parameters of the background free in both
+fits, as in Ref.~\cite{higgs}. These fits maximise the Poisson likelihood, which is valid also for bins with few pairs. Their quality is
+measured by $-2\ln(\mathcal L/\mathcal L_{\max})$, where $\mathcal L_{\max}$ is the likelihood of a model that matches every bin; it plays the role of $\chi^2$. The significances are
+local: they do not account for having searched the whole spectrum.
+
+\para{Fits with a resolution function}The Breit--Wigner is a natural line shape, while our peaks are broadened by the detector. We therefore made a
+second set of fits, in the same two steps and with the same background from the sidebands, but with the peak of Eq.~\eqref{eq:conv} in the second step. For $R$ we used the Crystal Ball function, the usual description of the electron
+resolution~\cite{gaiser,atlascalib}. With $z=(m-m')/\sigma$ it is, up to normalisation,
+\begin{equation}
+R\propto
+\begin{cases}
+e^{-z^2/2}, & z>-\alpha,\\
+e^{-\alpha^2/2}\left[1-\dfrac{\alpha}{n}\left(\alpha+z\right)\right]^{-n}, & z\le-\alpha,
+\end{cases}
+\label{eq:cb}
+\end{equation}
+a Gaussian of standard deviation $\sigma$ whose low-mass side turns, $\alpha\sigma$ below the maximum, into a power law with the same value and slope. This tail describes the
+electrons that lost energy by radiation. The fit region must include part of the tail, so it is a little wider than for the Breit--Wigner: \JpsiShapeLo--\JpsiShapeHi,
+\UpsShapeLo--\UpsShapeHi{} and \ZShapeLo--\ZShapeHi\,GeV. We maximised the Poisson likelihood, left $\sigma$ and $\alpha$ free and fixed $n=10$. For the $Z$ the natural width was fixed to its
+world average. For the $J/\psi$ and the $\Upsilon$ it is negligible, so the peak is $R$ itself. The Breit--Wigner fits are the method given in the lab, and treat the three peaks in the same way. We use them for the $J/\psi$ and the $\Upsilon$, and count the change of the mass and the width between the two
+kinds of fit as a systematic uncertainty. For the $Z$ the Breit--Wigner alone does not describe the peak, so there the mass is taken from the fit with resolution.
+
+\para{Number of states}With the same function we tested whether window (b) contains one $\Upsilon$ state or three, and whether window (a) contains the $\psi(2S)$, again on the background from the sidebands. For the $\Upsilon$ we fixed
+the relative resolution $\sigma/m$ to a value between those fitted for the $J/\psi$ and the $Z$, at the position given by the design
+resolution of the calorimeter, Eq.~\eqref{eq:calo}, and $\alpha$ to the mean of their two values, \UpsAlpha. We then fitted one state, and three states at the known mass differences~\cite{pdg}.
+
+\para{Regions of the detector}To see where the shifts of the masses come from, we repeated the $J/\psi$ and $Z$ fits separately for pairs with both electrons in the barrel, $|\eta|<1.37$, and for
+pairs with both in the end-caps, $|\eta|>1.52$. We did the same for pairs with at least one electron in the transition region between them. In each region the background was again fitted first. In the transition region the $J/\psi$ has only about \JpsiCrackN{} pairs, so we fixed its resolution to
+$\sigma/m=4.5\%$, and added the shift for 3.5\% and 5.5\% to the uncertainty. Pairs with one electron in the barrel and one in an end-cap are enough only for the $Z$. The $Z$ has enough pairs for a finer test: we also divided them into eight bins of the larger $|\eta|$ of the two electrons.
+\end{newtext}
 
 % =====================================================================================
-\section{Results}
+\section{Results}\label{sec:results}
 
 \subsection{Part 1: neutral-pion mass and width}
 
 \para{The resonance}We reconstructed the photon directions, the opening angle and $m_{\gamma\gamma}$ of every event with
-Eq.~\eqref{eq:mgg}. The pions have a median energy of \PiEnergyMedian\,MeV, and every opening angle lies above the
-kinematic limit of Eq.~\eqref{eq:thetamin}. Between 0 and 300\,MeV the masses form a single narrow peak near
+Eq.~\eqref{eq:mgg}. The pions have a median energy of \PiEnergyMedian\,MeV, and every opening angle lies above the kinematic limit of Eq.~\eqref{eq:thetamin}\new{, to within the rounding}. Between 0 and 300\,MeV the masses form a single narrow peak near
 135\,MeV with no background at all, so Part~1 needs no background term (Fig.~\ref{fig:pion}). Almost every event falls
 within 1.5\,keV of the peak. The \PiNfar{} that fall further away, up to \PiFarthest\,MeV, all have nearly collinear
-photons (see below). Measured by the median absolute deviation the peak is \PiRobustWidth\,eV wide, close to the width of
-a Gaussian fit, $\sigma=\PiGaussSigma\pm\PiGaussSigmaErr$\,eV. The Gaussian follows the core but not the tails
-($\chi^2/\nu=\PiGaussChiNu$, $p=\PiGaussP$); both fits are shown in Appendix~\ref{app:pion}.
+photons (see below). \new{The pulls $(m_i-134.98\,\text{MeV})/\sigma_i$ have a
+standard deviation of \PiPull. A flight path would have shifted the masses of the most energetic pions by many times $\sigma_i$, so this confirms
+that the simulation has none.}
 
-\para{Mass}Propagating the rounding of the stored values through Eqs.~\eqref{eq:round}--\eqref{eq:sigc} gives an
+\para{Mass}Propagating the rounding of the stored values through \new{Eqs.~\eqref{eq:round}--\eqref{eq:sigc}} gives an
 uncertainty $\sigma_i$ for every event. For a typical event it is \PiSigmaMedian\,eV, with the energies and the positions
-contributing about equally (\PiSigmaEnergy{} and \PiSigmaAngle\,eV). The re-rounding check of Sec.~\ref{sec:setup1}
+contributing about equally (\new{medians of} \PiSigmaEnergy{} and \PiSigmaAngle\,eV). The re-rounding check of Sec.~\ref{sec:an1}
 reproduces these uncertainties: the spread of each mass divided by its $\sigma_i$ has a median of \PiRerounRatio. We
 left out the \PiNout{} events whose $\sigma_i$ is more than \PiCut{} times the median and combined the rest with the
 weighted mean of Eq.~\eqref{eq:wmean}:
@@ -379,17 +733,24 @@ $3\sigma_i$ of the mass. Figure~\ref{fig:collinear} shows the weighted mean as m
 are left out: from none to 1026 events, the mass changes by less than 0.1\,eV, far less than its uncertainty of
 \PiMassErrEv\,eV.
 
-\para{Width}Table~\ref{tab:piwidth} compares the width of the peak with its two possible origins. The observed
-\PiRobustWidth\,eV is close to the \PiSigmaMedian\,eV expected from rounding alone and \PiWidthRatio{} times the natural
-width $\hbar/\tau=7.81$\,eV [Eq.~\eqref{eq:gpi}]. Figure~\ref{fig:pion} compares the peak with the natural line
-shape, and Fig.~\ref{fig:pifits} shows that neither a Gaussian nor a Lorentzian describes it exactly.
+\begin{newtext}
+\para{Width}The FWHM of the peak is $\PiFWHM\pm\PiFWHMErr$\,eV. \new{It was read from the density of events, averaged over $\pm25$\,eV, and its
+uncertainty is the spread when the events are drawn again at random from the sample.} Table~\ref{tab:piwidth} compares it with its two possible origins. Rounding alone
+predicts $\PiFWHMRound\pm\PiFWHMRoundErr$\,eV for a sample of this size, while the natural width is 7.81\,eV [Eq.~\eqref{eq:gpi}], \PiWidthRatio{} times smaller than observed. The prediction from
+rounding also reproduces the full shape of the peak (Fig.~\ref{fig:pion}): with no free parameters it gives $\chi^2=\PiRoundChi$ for \PiRoundBins{} bins,
+$p=\PiRoundP$. A single
+Gaussian does not (Appendix~\ref{app:pion}), because each event has its own $\sigma_i$.
+
+\para{Natural width}The tails of the peak tell us more than its width. A rounding error is never larger than half a unit of the last digit, so rounding can move each mass only by a limited amount, while a Breit--Wigner has long tails.
+We calculated the largest possible shift of every event. If the simulated pions had their natural width of 7.81\,eV, about
+\PiBeyondNatural{} of the $10^4$ events would lie beyond it. We find none, so the natural width was not simulated.
+\end{newtext}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/pion_peak.pdf}
 \caption{Two-photon invariant mass of the $10^4$ simulated $\pi^0\to\gamma\gamma$ decays, relative to the measured mass
-$m_0$ of Eq.~\eqref{eq:mpi} and in eV (bars), with a Gaussian fit (solid line) and, for comparison, the natural line
-shape expected from the $\pi^0$ lifetime: a Breit--Wigner of width $\hbar/\tau=7.81$\,eV with the same area (dashed line,
+$m_0$ of Eq.~\eqref{eq:mpi} and in eV (bars), with \new{the peak expected from the rounding of the stored values, which has no free parameters (stepped line),} and, for comparison, the natural line shape expected from the $\pi^0$ lifetime: a \new{Breit--Wigner [Eq.~\eqref{eq:bw}]} of width $\hbar/\tau=7.81$\,eV with the same area (dashed line,
 clipped at the top). The peak is far wider than the natural line shape.}
 \label{fig:pion}
 \end{figure}
@@ -399,7 +760,7 @@ clipped at the top). The peak is far wider than the natural line shape.}
 \includegraphics[width=\columnwidth]{figures/pion_collinear.pdf}
 \caption{Change of the measured $\pi^0$ mass (weighted mean, Eq.~\eqref{eq:wmean}) when the events with the largest
 uncertainties, mostly nearly collinear photon pairs, are left out. Horizontal axis: number of events left out, with the
-cut $\sigma_i>k\times$ median $\sigma_i$ that removes them in brackets. Points: mass relative to the result of
+cut in brackets, given as the largest $\sigma_i$ that is kept divided by the median $\sigma_i$. Points: mass relative to the result of
 Eq.~\eqref{eq:mpi}, which leaves out 32 events (star). Shaded band: the uncertainty of that result. The mass does not
 depend on the cut.}
 \label{fig:collinear}
@@ -425,18 +786,16 @@ World average~\cite{pdg} & $134.9768\pm0.0005$ \\
 \end{table}
 
 \begin{table}[t]
-\caption{Width of the reconstructed $\pi^0$ peak compared with its two possible origins: the measurement uncertainty
-expected from the rounding of the stored values, and the natural width $\hbar/\tau$ expected from the $\pi^0$ lifetime.
-The observed width is \new{consistent with} the former.}
+\caption{Full width at half maximum of the reconstructed $\pi^0$ peak compared with its two possible origins: the rounding of the
+stored values, and the natural width $\hbar/\tau$. The observed width is consistent with the former.}
 \label{tab:piwidth}
 \centering\small
 \begin{tabular}{@{}lr@{}}
 \toprule
-Quantity & Value \\
+FWHM & Value \\
 \midrule
-Observed width of the peak & \PiRobustWidth\,eV \\
-Gaussian fit $\sigma$ & $\PiGaussSigma\pm\PiGaussSigmaErr$\,eV \\
-Median uncertainty $\sigma_i$ from rounding & \PiSigmaMedian\,eV \\
+Observed & $\PiFWHM\pm\PiFWHMErr$\,eV \\
+Expected from rounding & $\PiFWHMRound\pm\PiFWHMRoundErr$\,eV \\
 Natural width $\hbar/\tau$, Eq.~\eqref{eq:gpi} & $7.81\pm0.12$\,eV \\
 \bottomrule
 \end{tabular}
@@ -446,7 +805,7 @@ Natural width $\hbar/\tau$, Eq.~\eqref{eq:gpi} & $7.81\pm0.12$\,eV \\
 
 \para{Mass spectrum}The invariant-mass spectrum of the electron pairs is shown in Fig.~\ref{fig:spectrum}. For
 opposite-charge pairs it consists of a continuum that falls with mass and of three peaks, near 3, 9.5 and 90\,GeV. From
-Loose to Tight the continuum drops by about two orders of magnitude, while the peak near 90\,GeV keeps most of its height;
+Loose to Tight the continuum drops by a factor of about \new{\ContinuumDropLow{} at 4--8\,GeV and \ContinuumDropHigh{} above 110\,GeV}, while the peak near 90\,GeV keeps most of its height;
 the two peaks at low mass are barely visible in the Loose selection and stand out clearly in the Tight one. The spectrum
 of same-charge Tight pairs has no peak at 3 or 9.5\,GeV and only a small one near 90\,GeV, some fifty times lower than for
 opposite charges.
@@ -457,77 +816,91 @@ opposite charges.
 \caption{Invariant-mass spectrum of electron pairs in ATLAS proton--proton collision data, on logarithmic axes (number of
 pairs per GeV, in bins of equal logarithmic width). Opposite-charge pairs are shown for the Loose (light solid), Medium
 (dashed) and Tight (dark solid) electron identification levels, and same-charge Tight pairs as a dotted line. The thin
-vertical lines mark the world-average masses of the $J/\psi$, $\Upsilon(1S)$ and $Z$~\cite{pdg}. Three peaks rise above
-the falling continuum in opposite-charge pairs only, as expected for the decays of neutral particles; tighter
+vertical lines mark the world-average masses of the $J/\psi$, $\Upsilon(1S)$ and $Z$~\cite{pdg}. Three peaks rise above the falling continuum in opposite-charge pairs, as expected for the decays of neutral particles; \new{the same-charge pairs show only a small peak at the $Z$, from electrons whose charge was measured wrongly;} tighter
 identification removes continuum much faster than peak.}
 \label{fig:spectrum}
 \end{figure*}
 
-\para{Fits}Figure~\ref{fig:tight} shows the two-step fits for the Tight selection, and Table~\ref{tab:fits} lists the
-fitted parameters. The Medium and Loose fits are in Appendix~\ref{app:levels}, each next to its table
-(Figs.~\ref{fig:medium} and \ref{fig:loose}, Tables~\ref{tab:medium} and \ref{tab:loose}). The exponential describes the
+\para{Fits}Figure~\ref{fig:tight} shows the fits for the Tight selection, and Table~\ref{tab:fits} lists the
+fitted parameters. The Medium and Loose fits are in Appendix~\ref{app:levels}. The exponential describes the
 sidebands of the two low-mass windows well ($\chi^2/\nu=\JpsiChiNuSide$ and \UpsChiNuSide, $p=\JpsiPSide$ and
-$\UpsPSide$) and those of the $Z$ window less well ($\chi^2/\nu=\ZChiNuSide$, $p=\ZPSide$). For the Tight selection the fitted masses are
-\begin{equation}
+$\UpsPSide$) and those of the $Z$ window less well ($\chi^2/\nu=\ZChiNuSide$, $p=\ZPSide$). For the Tight selection the two-step fits give the masses
+{\newfloat\begin{equation}
 \begin{aligned}
 m_1&=\JpsiMass\pm\JpsiMassErr~\text{GeV},\\
 m_2&=\UpsMass\pm\UpsMassErr~\text{GeV},\\
 m_3&=\ZMass\pm\ZMassErr~\text{GeV},
 \end{aligned}
 \label{eq:masses}
-\end{equation}
-and the fitted widths are
-\begin{equation}
+\end{equation}}%
+and the widths
+{\newfloat\begin{equation}
 \begin{aligned}
 \Gamma_1&=\JpsiGamma\pm\JpsiGammaErr~\text{GeV},\\
 \Gamma_2&=\UpsGamma\pm\UpsGammaErr~\text{GeV},\\
 \Gamma_3&=\ZGamma\pm\ZGammaErr~\text{GeV},
 \end{aligned}
 \label{eq:widths}
+\end{equation}}%
+The \new{Breit--Wigner} fits give $\chi^2/\nu=\JpsiChiNu$ and
+\UpsChiNu{} for the two light peaks and \ZChiNu{} for the $Z$, with $p$-values of $\JpsiP$, $\UpsP$ and $\ZP$. Since $\chi^2/\nu>1$ for all three fits, we scaled the statistical
+uncertainties by $\sqrt{\chi^2/\nu}$, that is by \JpsiScale, \UpsScale{} and \ZScale. \new{The low $p$-value of the $\Upsilon$ is not surprising, because this peak probably contains more than one state (see below). The $Z$ fit fails because of the shape itself. The data are only \ZTailHigh\% of the curve at 96--108\,GeV, since a Breit--Wigner has longer tails than the
+measured peak and lacks its asymmetry.}
+
+\begin{newtext}
+The non-relativistic Lorentzian of Eq.~\eqref{eq:lor} gives masses that are lower by \JpsiLorShift, \UpsLorShift{} and \ZLorShift\,MeV, less than the uncertainties, and a worse fit of the $Z$ ($\chi^2/\nu=\ZLorChiNu$).
+
+\para{Fits with resolution}On the same background, the Breit--Wigner convolved with the Crystal Ball function describes the $Z$ peak well
+[Fig.~\ref{fig:tight}(c)], with $-2\ln(\mathcal L/\mathcal L_{\max})=\ZresChi$ for \ZresDof{} degrees of freedom ($p=\ZresP$). It gives our result for the mass of the $Z$,
+\begin{equation}
+m_Z=\ZresMassPm~\text{GeV}.
+\label{eq:zres}
 \end{equation}
-or \JpsiGammaRel\%, \UpsGammaRel\% and \ZGammaRel\% of the mass. The Lorentzian fits give $\chi^2/\nu=\JpsiChiNu$ and
-\UpsChiNu{} for the two light peaks and \ZChiNu{} for the $Z$, with $p$-values of $\JpsiP$, $\UpsP$ and $\ZP$\new{;
-that of the $Z$ fit is essentially zero. Since $\chi^2/\nu>1$ for all three fits, we scaled the statistical
-uncertainties} by $\sqrt{\chi^2/\nu}$, that is by \JpsiScale, \UpsScale{} and \ZScale. In window (c), outside the peak region the data
-lie above the continued curve on the low-mass side and below it on the high-mass side.
+The uncertainty includes the changes of $m_Z$ with other sidebands, bin widths and fit regions (84--96 and 72--108\,GeV), when the power $n$ is 5 or 20, and when the natural width is left free. The largest, \ZresSysRange\,GeV, is that of the fit region. As a check, we also fitted the
+background together with the peak in the whole window, and the mass was almost the same, \ZjointMass\,GeV. The result is \ZSysShape\,GeV above $m_3$, because the radiative tail is now part of the model. The large uncertainty of $m_3$ is almost entirely this shift, which goes in one direction only. The resolution has $\sigma=\ZresSigma$\,GeV and $\alpha=\ZresAlpha\pm\ZresAlphaErr$, so the tail
+starts close to the maximum. When the natural width is left free it is $\ZfreeGamma\pm\ZfreeGammaErr$\,GeV, compared with the known 2.4955\,GeV. A small error in the assumed shape of the resolution goes directly into this number, so we do not
+quote it as a measurement of $\Gamma_Z$.
+
+For the $J/\psi$ the Crystal Ball function also gives a good fit ($p=\JpsiCbP$), with a mass of $\JpsiCbMassPm$\,GeV, in agreement with $m_1$.
+\end{newtext}
 
 \para{Uncertainties}Each uncertainty in Eqs.~\eqref{eq:masses} and \eqref{eq:widths} has a statistical and a systematic
 part. The statistical part is the fluctuation of the bin counts, carried through the fit and scaled by
 $\sqrt{\chi^2/\nu}$ as described above. For the systematic part we redid the Tight fits with other sidebands, with a
-narrower and a wider peak region, and with bins half and twice as wide, and kept the largest shift that each change
-produced; the three shifts were added in quadrature. The count fluctuations have nothing to do with how we chose the
-regions or the bins, so the two parts are independent and we quote $\sqrt{\text{stat}^2+\text{sys}^2}$. The $Z$ mass is
-dominated by the choice of peak region, since the peak is asymmetric and a Lorentzian is not. The $\Upsilon$ mass is
-limited mainly by the small number of pairs.
+narrower and a wider peak region, with bins half and twice as wide, \new{and with the resolution function instead of the Breit--Wigner,} and kept the largest shift that each change
+produced; the \new{four} shifts were added in quadrature. The count fluctuations have nothing to do with how we chose the
+regions or the bins, so the two parts are independent and we quote $\sqrt{\text{stat}^2+\text{sys}^2}$. The uncertainty of the $Z$ mass is
+\new{dominated by the line shape}, and that of the $\Upsilon$ mass by the small number of pairs. \new{The scale of the electron energies is not included, because we cannot determine it from this file (Sec.~\ref{sec:disc}).}
 
 \para{Significance}With the test of Eq.~\eqref{eq:q0}, the three peaks have significances of \JpsiSignif,
-\UpsSignif{} and \ZSignif{} standard deviations, far above the 5 standard deviations needed for an observation;
-for comparison, the Higgs boson was announced at 5.9~\cite{higgs}.
+\UpsSignif{} and \ZSignif{} standard deviations, far above the 5 standard deviations needed for an observation. \new{Values this large should not be read literally; they show only that the background cannot produce these peaks.}
+For comparison, the Higgs boson was announced at 5.9~\cite{higgs}.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/atlas_fits_tight.pdf}
 \caption{Two-step fits to the mass spectrum of opposite-charge Tight electron pairs in the three windows that contain a
 peak: (a)~near 3\,GeV, (b)~near 9.5\,GeV and (c)~near 90\,GeV. Points: number of pairs per bin with Poisson uncertainties.
-Dashed line: exponential background, fitted only to the sidebands (shaded). Solid line: Lorentzian plus that fixed
+Dashed line: exponential background, fitted only to the sidebands (shaded). Solid line: \new{relativistic Breit--Wigner} plus that fixed
 background [Eq.~\eqref{eq:model}], fitted in the peak region; the dotted line continues the fitted curve outside the region
-used in the fit. The centre of each Lorentzian is the measured mass.}
+used in the fit. \new{Dash-dotted line: fit with the detector resolution on the same background, in (b) with three $\Upsilon$ states. Long-dashed line in (b): the same with one state. Both are drawn in the region used in the fit. The vertical axis of (c) is logarithmic, to show the tails.
+Lower panels: residuals, in standard deviations, of the Breit--Wigner fit (squares) and of the fit with resolution (points), each in the
+uncertainties used in that fit.} The \new{maximum of each Breit--Wigner} is the measured mass.}
 \label{fig:tight}
 \end{figure*}
 
 \begin{table*}[t]
 \caption{Results of the two-step fits of Eq.~\eqref{eq:model} to the dielectron mass spectrum of the Tight
-selection: mass $m_0$ and full width at half maximum $\Gamma$ of the Lorentzian, number of signal pairs $N_s$, goodness
-of fit $\chi^2/\nu$ in the peak region with $\nu$ degrees of freedom and its $p$-value, and significance $Z$ of the peak
-[Eq.~\eqref{eq:q0}]. The uncertainties here are from the fit only
+selection: mass $m_0$ and full width at half maximum $\Gamma$ of the \new{Breit--Wigner}, number of signal pairs \new{$N_{\rm exc}$ [Eq.~\eqref{eq:nexc}]}, goodness
+of fit $\chi^2/\nu$ in the peak region with $\nu$ degrees of freedom and its $p$-value, and significance \new{$\mathcal Z$} of the peak [Eq.~\eqref{eq:q0}]. The uncertainties here are from the fit only
 (statistical, including the factor $\sqrt{\chi^2/\nu}$); the total uncertainties are given in Eqs.~\eqref{eq:masses} and
-\eqref{eq:widths}. The Medium and Loose selections are in Tables~\ref{tab:medium} and \ref{tab:loose}. The
-world-average masses are 3.0969, 9.4604 and 91.188\,GeV~\cite{pdg}.}
+\eqref{eq:widths}. \new{Other sidebands change $N_{\rm exc}$ by about 1\%, and a background that is fitted together with the peak changes it by $\JpsiNsigJoint$\%, $\UpsNsigJoint$\% and $\ZNsigJoint$\%.} The Medium and Loose selections are in Tables~\ref{tab:medium} and \ref{tab:loose}. The
+world-average masses are 3.0969, 9.4604 and \new{\ZPDG}\,GeV~\cite{pdg}.}
 \label{tab:fits}
 \centering\small
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_s$ & $\chi^2/\nu$ & $\nu$ & $p$ & $Z$ [$\sigma$] \\
+Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_{\rm exc}$ & $\chi^2/\nu$ & $\nu$ & $p$ & $\mathcal Z$ [$\sigma$] \\
 \midrule
 \csname @@input\endcsname generated/part2_table_tight.tex
 \bottomrule
@@ -535,159 +908,195 @@ Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_s$ & $\chi^2/\nu$ & $\nu$ & $p$ & $Z$ [
 \end{table*}
 
 \para{Identification}The three peaks were found by eye in Fig.~\ref{fig:spectrum}, and each fit was started from the data,
-without using known masses. Only then did we compare with the listings of the Particle Data Group~\cite{pdg}. A peak that
-appears only in opposite-charge pairs comes from a neutral particle that decays to $e^+e^-$. The known states of this kind
+without using known masses. Only then did we compare with the \new{PDG} listings~\cite{pdg}. A peak that
+appears \new{(almost)} only in opposite-charge pairs comes from a neutral particle that decays to $e^+e^-$. The known states of this kind
 near our masses are the $J/\psi$ (3.097\,GeV), the $\Upsilon(1S)$, $\Upsilon(2S)$ and $\Upsilon(3S)$ (9.46, 10.02 and
-10.36\,GeV) and the $Z$ boson (91.19\,GeV). The $\psi(2S)$ at 3.686\,GeV lies inside the first window and is tested
-separately below. Table~\ref{tab:pdg} compares the measured masses with the world averages of the closest states,
-using Eq.~\eqref{eq:nsigma}.
+10.36\,GeV) and the $Z$ boson (91.19\,GeV). \new{Table~\ref{tab:pdg} compares the masses with the world averages. The small same-charge peak at the $Z$ is what a
+rare wrong charge of one electron would produce (Sec.~\ref{sec:eid}).}
 
-\para{Further states}The peak in window (b) is wider than the other two, \UpsGammaRel\% of its mass against
-\JpsiGammaRel\% and \ZGammaRel\%, and it sits above the $\Upsilon(1S)$ mass. The $\Upsilon(2S)$ and $\Upsilon(3S)$ lie
-\UpsSpacingTwo{} and \UpsSpacingThree\,GeV above the $\Upsilon(1S)$~\cite{pdg}, less than the width of the peak, so the
-three states are not resolved and the single Lorentzian describes their sum. In window (a), the region
-\PsiLo--\PsiHi\,GeV around the mass of the $\psi(2S)$ contains $\PsiExcess\pm\PsiExcessErr$ pairs more than the fitted
-curve predicts, on top of \PsiExpected{} pairs expected there, a significance of \PsiSignif{} standard deviations: no
-second peak is seen.
-
-\begin{table*}[t]
+\begin{table*}[t]\newfloat
 \caption{Measured masses compared with the world averages~\cite{pdg}: difference and number of standard deviations
-$n_\sigma$ between the two [Eq.~\eqref{eq:nsigma}]. The measured uncertainties include the systematic part. The second
-ATLAS peak is compared with the $\Upsilon(1S)$, although it also contains the $\Upsilon(2S)$ and $\Upsilon(3S)$.}
+$n_\sigma$ between the two [Eq.~\eqref{eq:nsigma}]. For the $J/\psi$ and the $Z$ both kinds of fit are given; our results are the two-step fit for the $J/\psi$ and the fit with resolution for the $Z$. The peak near 9.5\,GeV
+is a sum of states and has no single world average; the mass of the $\Upsilon(1S)$ is that of the fit with three states. The world average of the $Z$ is given for a constant width, as in our fit. The uncertainties do not include the scale of the electron energies.}
 \label{tab:pdg}
 \centering\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}llcccc@{}}
 \toprule
-State & Measured mass & World average & Difference & $n_\sigma$ \\
+State & Fit & Measured mass & World average & Difference & $n_\sigma$ \\
 \midrule
-$\pi^0$ & $\PiMass\pm\PiMassErr$\,MeV & $134.9768\pm0.0005$\,MeV & $+\PiWorldDiff$\,keV & \PiWorldSigma \\
-$J/\psi$ & $\JpsiMass\pm\JpsiMassErr$\,GeV & $\JpsiPDG\pm\JpsiPDGErr$\,GeV & $\JpsiDiffGeV$\,GeV & \JpsiDiffSigma \\
-$\Upsilon(1S)$ & $\UpsMass\pm\UpsMassErr$\,GeV & $\UpsPDG\pm\UpsPDGErr$\,GeV & $+\UpsDiffGeV$\,GeV & \UpsDiffSigma \\
-$Z$ & $\ZMass\pm\ZMassErr$\,GeV & $\ZPDG\pm\ZPDGErr$\,GeV & $\ZDiffGeV$\,GeV & \ZDiffSigma \\
+$\pi^0$ & weighted mean & $\PiMass\pm\PiMassErr$\,MeV & $134.9768\pm0.0005$\,MeV & $+\PiWorldDiff$\,keV & \PiWorldSigma \\
+$J/\psi$ & two-step & $\JpsiMass\pm\JpsiMassErr$\,GeV & $\JpsiPDG\pm\JpsiPDGErr$\,GeV & $\JpsiDiffGeV$\,GeV & \JpsiDiffSigma \\
+ & with resolution & $\JpsiCbMassPm$\,GeV & & $\JpsiCbDiff$\,GeV & \JpsiCbNSigma \\
+$\Upsilon$ peak & two-step & $\UpsMass\pm\UpsMassErr$\,GeV & -- & -- & -- \\
+$\Upsilon(1S)$ & with resolution, three states & $\UpsOneMassPm$\,GeV & $\UpsPDG\pm\UpsPDGErr$\,GeV & $\UpsOneDiff$\,GeV & \UpsOneNSigma \\
+$Z$ & two-step & $\ZMass\pm\ZMassErr$\,GeV & $\ZPDG\pm\ZPDGErr$\,GeV & $\ZDiffGeV$\,GeV & \ZDiffSigma \\
+ & with resolution & $\ZresMassPm$\,GeV & & $\ZresDiff$\,GeV & \ZresNSigma \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\para{Identification levels}Tighter identification helps the two light peaks the most. The significance of the
-$J/\psi$ peak rises from \JpsiSignifLoose{} standard deviations in the Loose selection to \JpsiSignif{} in the Tight one,
-and that of the $\Upsilon$ peak from \UpsSignifLoose{} to \UpsSignif; with Loose electrons the $\Upsilon$ is only just above
-the threshold for an observation. The $Z$ peak stands out clearly at every level
-(Tables~\ref{tab:fits}, \ref{tab:medium} and \ref{tab:loose}). The fitted masses hardly depend on the level: they
-agree within 0.3\% for the $J/\psi$ and the $Z$, and within the statistical uncertainty for the $\Upsilon$. The one poor
-fit is the $J/\psi$ window with Loose electrons ($\chi^2/\nu=\JpsiChiNuLoose$, $p=\JpsiPLoose$), where the exponential fitted to the
-sidebands lies above the data between the peak and the upper sideband (Fig.~\ref{fig:loose}).
+\begin{newtext}
+\para{The $\Upsilon$ states}The $\Upsilon(2S)$ and $\Upsilon(3S)$ lie \UpsSpacingTwo{} and \UpsSpacingThree\,GeV above the
+$\Upsilon(1S)$~\cite{pdg}, less than the width of the peak in window (b), so three separate peaks cannot be seen. The width of the peak can still tell them
+from a single state. The resolution $\sigma/m$ is \UpsRelJpsi\% at the $J/\psi$ and \UpsRelZ\% at the $Z$, which gives \UpsRelMid\% at the $\Upsilon$. With this
+resolution one state does not describe the data ($p=\UpsMidPOne$), while three states do [$p=\UpsMidPThree$, Fig.~\ref{fig:tight}(b)], and are preferred by \UpsMidSigma{} standard deviations.
+This number depends on our estimate of the resolution. It falls to \UpsVarWide{} for a resolution of 4\%, to \UpsVarBoth{} if the background is also fitted together with the peaks and may curve, and to \UpsLowSigma{} in the least favourable case that we tried (barrel pairs, 4\% and $\alpha=0.5$).
+A single state would need a resolution of \UpsRelOne\%, almost twice the expected value. We conclude that the peak probably contains more than one $\Upsilon$ state. The data do not show how many: three states are preferred to two by only \UpsTwoSigma{} standard deviations.
+
+The numbers of pairs in the three states are too uncertain to compare, and the mass of the $\Upsilon(1S)$ in this fit, $\UpsOneMassPm$\,GeV, depends on them. If each state has fewer
+pairs than the one below it, as expected, the mass is \UpsRatioLo--\UpsRatioHi\,GeV, in agreement with the known 9.46\,GeV.
+
+\para{The $\psi(2S)$}The excess near 3.6\,GeV in window (a) is not at the \PsiExpectedMass\,GeV expected for the $\psi(2S)$, but at $\PsiFreeMass$\,GeV. A search at the expected mass gives \PsiTightCb{} standard deviations
+with Crystal Ball functions and only \PsiTightBw{} with Breit--Wigners, so the result depends on the shape that we assume for the tail of the $J/\psi$, and we do not claim an observation.
+
+\para{Regions of the detector}Table~\ref{tab:split} shows the masses in the different regions, and Fig.~\ref{fig:eta} the mass of the $Z$ as a function of $|\eta|$. In the barrel both
+masses are within 0.6\% of the world averages. In the end-caps both are lower, the $J/\psi$ by \JpsiEndcapDrop\%. The mass of the $Z$ is \EtaShiftBarrelLo--\EtaShiftBarrelHi\% too low in the bins of the barrel and \EtaShiftEndcapLo--\EtaShiftEndcapHi\% in those of the
+end-caps. It is lowest, by \EtaShiftCrackHi\%, and has the poorest resolution, when an electron crosses the transition region. The few $J/\psi$ pairs there behave differently: their mass is above
+the world average, by \JpsiCrackNSigma{} standard deviations.
+\end{newtext}
+
+\begin{table}[t]\newfloat
+\caption{Fits with a resolution function to the Tight pairs in different regions of the detector: mass, relative difference from the world
+average~\cite{pdg}, resolution $\sigma/m$ and $p$-value of the fit. Barrel and end-caps: both electrons in that region. Barrel + end-cap: one in each. Transition: at least one electron at $1.37<|\eta|<1.52$. The uncertainties are
+statistical. For the $J/\psi$ in the transition region $\sigma/m$ was fixed, and the uncertainty includes this choice.}
+\label{tab:split}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Peak & Region & $m_0$ [GeV] & Diff. [\%] & $\sigma/m$ [\%] & $p$ \\
+\midrule
+$J/\psi$ & barrel & $\JpsiBarrel$ & $\JpsiBarrelDiff$ & \JpsiBarrelRes & \JpsiBarrelP \\
+  & transition & $\JpsiCrack$ & $+\JpsiCrackDiff$ & \JpsiCrackRes & \JpsiCrackP \\
+ & end-caps & $\JpsiEndcap$ & $\JpsiEndcapDiff$ & \JpsiEndcapRes & \JpsiEndcapP \\
+$Z$ & barrel & $\ZBarrel$ & $\ZBarrelDiff$ & \ZBarrelRes & \ZBarrelP \\
+  & barrel + end-cap & $\ZMixed$ & $\ZMixedDiff$ & \ZMixedRes & \ZMixedP \\
+ & transition & $\ZCrack$ & $\ZCrackDiff$ & \ZCrackRes & \ZCrackP \\
+ & end-caps & $\ZEndcap$ & $\ZEndcapDiff$ & \ZEndcapRes & \ZEndcapP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\newfloat
+\centering
+\includegraphics[width=\columnwidth]{figures/z_mass_eta.pdf}
+\caption{Mass of the $Z$ relative to the world average, in bins of the larger $|\eta|$ of the two electrons (Tight pairs, fit with resolution). Horizontal bars: widths of the bins. Vertical bars: statistical uncertainties.
+The shaded band is the transition region of Fig.~\ref{fig:regions}.}
+\label{fig:eta}
+\end{figure}
+
+\para{Identification levels}\new{Tighter identification helps the two light peaks the most. The significance of the
+$J/\psi$ peak rises from \JpsiSignifMedium{} standard deviations in the Medium selection to \JpsiSignif{} in the Tight one,
+and that of the $\Upsilon$ peak from \UpsSignifLoose{} in the Loose selection, which is only evidence, to \UpsSignif{} in the Tight one. The $Z$ peak dominates
+its background at every level, so it gains little: from Loose to Tight \ZKeepTight\% of its pairs are kept, and its significance is highest in the Medium selection.} The fitted masses hardly depend on the level: they
+agree within 0.3\% for the $J/\psi$ and the $Z$, and within the statistical uncertainty for the $\Upsilon$ (Tables~\ref{tab:fits}, \ref{tab:medium} and \ref{tab:loose}). \new{The Loose $J/\psi$
+fit is not reliable ($p=\JpsiPLoose$). The exponential fitted to the
+sidebands lies above the data between the peak and the upper sideband (Fig.~\ref{fig:loose}), and the counted excess is
+negative. This is not physical, since every Tight pair is also a Loose pair, so we do not
+quote a significance for it.}
 
 % =====================================================================================
-\section{Conclusions}
+\section{Discussion}\label{sec:disc}
 
 \subsection{Part 1: neutral-pion mass and width}
 
-The invariant mass of $10^4$ simulated $\pi^0\to\gamma\gamma$ decays gives $m_{\pi^0}=\PiMass\pm\PiMassErr$\,MeV.
-This is within \PiInputDiff\,eV of the round value 134.98\,MeV, presumably the mass used to generate the sample. It
+The \new{measured mass} is within \PiInputDiff\,eV of the round value 134.98\,MeV, presumably the mass used to generate the sample. It
 is \PiWorldDiff\,keV above the world average of $134.9768\pm0.0005$\,MeV~\cite{pdg}, a difference of \PiWorldSigma{}
 standard deviations that reflects this choice of input rather than any physical effect.
 
-The \PiRobustWidth\,eV width of the peak is \new{consistent with} the rounding of the stored values to six digits: it is
-close to the \PiSigmaMedian\,eV expected from the rounding of a typical event, and the poorly measured events are exactly
-those whose rounding uncertainty is large. \new{The two numbers need not be equal: $\sigma_i$ varies widely from event to
-event, up to \PiSigmaMax\,MeV for nearly collinear photons, so the width of the combined distribution of all events is not
-simply the median $\sigma_i$. For the same reason we do not claim a functional form for the peak: neither a Gaussian nor a
-Lorentzian describes it (Appendix~\ref{app:pion}).} The natural width expected from the measured lifetime~\cite{pdg},
-7.81\,eV, is \PiWidthRatio{} times smaller and leaves no trace. The events far from the peak have nearly collinear photons,
-whose mass depends on the small quantity $1-\cos\theta_{12}$; they agree with their large uncertainties and do not change
-the result.
+\new{The width, the shape and the tails of the peak come entirely from the rounding of the stored values, so the lifetime of the pion cannot be measured from this sample.}
 
 The quoted uncertainty is statistical. It assumes that the stored values are exact apart from rounding and that every
 decay occurs at the injection point. In a real calorimeter the energy resolution is a few percent~\cite{kleinknecht}, about
 $10^4$ times worse than here, and the $\pi^0$ line shape carries no information on the lifetime. The simulated sample
-therefore tests the reconstruction of the mass, not
-the response of a detector.
+therefore tests the reconstruction of the mass, not the response of a detector.
 
 \subsection{Part 2: ATLAS dielectron data}
 
-Three resonances are observed in the mass spectrum of opposite-charge electron pairs, with the masses of
-Eq.~\eqref{eq:masses} and significances of \JpsiSignif, \UpsSignif{} and \ZSignif{} standard deviations in the Tight
-selection. Values this large should not be read literally; they show only that the background cannot produce
-these peaks. They are absent from same-charge pairs, so
-their parents are neutral; the small same-charge peak near 90\,GeV is what a rare misassignment of the charge of one
-electron would produce. Comparing with the known neutral particles that decay to $e^+e^-$~\cite{pdg}, we identify the
-three resonances with the $J/\psi$, the $\Upsilon$ and the $Z$ boson.
+\begin{newtext}
+\para{Masses}The mass of the $Z$ is $\ZresDiffRelAbs$\% below the world average, or \ZresNSigma{} standard deviations, and that of the $J/\psi$ is \JpsiDiffRelAbs\% below it, or \JpsiDiffSigma{} standard deviations (Table~\ref{tab:pdg}). Since these masses are known
+precisely, this measures a shift in our electron energies. Energies that are too low by a little less than 1\% on average would explain it (Sec.~\ref{sec:atlas}).
 
-The masses of the first and third peaks are $\JpsiDiffPDG$\% and $\ZDiffPDG$\% away from the world averages of the $J/\psi$ and
-the $Z$, that is \JpsiDiffSigma{} and \ZDiffSigma{} standard deviations [Eq.~\eqref{eq:nsigma},
-Table~\ref{tab:pdg}]. Two effects lower a measured mass. Electrons
-radiate photons in the detector, which moves pairs to the low-mass side of the peak~\cite{atlascalib}; this is the
-excess of data over the symmetric Lorentzian below the $Z$ peak in Fig.~\ref{fig:tight}(c), and it pulls the fitted centre
-down. And since the mass is proportional to $\sqrt{E_1E_2}$, electron energies recorded about 1\% too low would do the
-same. Our uncertainties cover only the choices made in the fit, not these two effects, which we could not separate. The
-second peak lies 1.2\% above the $\Upsilon(1S)$ mass because it is not a single state: relative to its mass it is about
-one and a half times as wide as the other two, and the $\Upsilon(2S)$ and $\Upsilon(3S)$ lie 0.56 and 0.89\,GeV above the
-$\Upsilon(1S)$~\cite{pdg}, closer than the resolution, so its comparison with the $\Upsilon(1S)$ in
-Table~\ref{tab:pdg} is only indicative.
+Table~\ref{tab:split} and Fig.~\ref{fig:eta} show that the shift is not one common factor, but depends on $\eta$. The true mass of a particle cannot depend on the direction of its electrons, so this is an effect of the detector. For the $Z$ it is larger in every region outside the barrel, and in the end-caps it is larger for the $J/\psi$,
+whose electrons have less energy, than for the $Z$. Energy that the electrons lose in the
+material in front of the calorimeter would have this effect: the $Z$ mass is lowest exactly where there is most material. Final-state radiation also lowers the mass, but it does not depend on the material, so it cannot explain the difference between the regions. Energy loss is probably not the whole explanation, because it can only lower a mass, and the $J/\psi$ in
+the transition region, although it has few pairs, is not low. A less accurate calibration of the energies
+outside the barrel can shift the mass in both directions. Our file does not contain the information needed to separate the two effects. A
+correction would have to depend on $\eta$ and on the energy, as in the calibration of ATLAS~\cite{atlascalib}; one factor taken from the $Z$ peak would not be enough.
 
-The $\psi(2S)$, the first excited state of the $J/\psi$, lies inside the first window but leaves no visible peak. This is
-expected: it decays to $e^+e^-$ in 0.79\% of cases against 5.97\% for the $J/\psi$~\cite{pdg}, and as an excited state it
-is also produced less often, so its peak should hold only a few percent of the \JpsiNsig{} $J/\psi$ pairs. Spread over the
-resolution of about 0.2\,GeV, on top of \PsiExpected{} background pairs that fluctuate by $\pm\PsiExcessErr$, it would need
-about \PsiNeeded{} pairs (\PsiNeededFrac\% of the $J/\psi$ yield) to reach 3 standard deviations. A larger sample or a
-better resolution would be needed to see it.
+\para{Widths}Table~\ref{tab:widths} compares the measured widths with the natural widths and with the resolution expected from the
+design of the calorimeter, calculated by propagating Eq.~\eqref{eq:calo} to the mass of every Tight pair in the peak region. The natural widths of the $J/\psi$ and
+the $\Upsilon(1S)$ are more than a thousand times smaller than the measured ones: as for the $\pi^0$ in Part~1, the
+observed width is entirely that of the measurement. Only for the $Z$ is the natural width comparable to the resolution. With the
+natural width fixed to its known value, the fit with a resolution function gives a resolution of \ZresFWHMRel\% (FWHM), about twice the design value. The design value describes the calorimeter alone, without the energy lost in the material in front of it or
+differences in calibration between its parts, so it is a lower limit on the resolution.
+\end{newtext}
 
-The three peaks illustrate the relation between width and lifetime [Eq.~\eqref{eq:bw}]. The natural widths of the
-$J/\psi$ and the $\Upsilon(1S)$, 93 and 54\,keV~\cite{pdg}, are more than a thousand times smaller than the fitted widths:
-as for the $\pi^0$ in Part~1, the observed width is entirely that of the measurement. Only for the $Z$ is the natural
-width, 2.4955\,GeV~\cite{pdg}, comparable to the resolution. Its fitted width is \ZGammaPDGRatio{} times larger, and a
-Lorentzian alone cannot separate the two contributions, so it gives only an upper bound on the natural width and a lower
-bound on the mean life, $\tau_Z=\hbar/\Gamma_Z>\ZTauLimit\times10^{-25}$\,s, consistent with the world average of
-$2.6\times10^{-25}$\,s.
+\begin{table}[t]\newfloat
+\caption{Relative width (FWHM divided by mass) of the three Tight peaks in the two-step fits, compared with the two possible origins: the design energy
+resolution of the ATLAS calorimeter, Eq.~\eqref{eq:calo}, and the natural width~\cite{pdg}.}
+\label{tab:widths}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Peak & Measured [\%] & Design resolution [\%] & Natural [\%] \\
+\midrule
+$J/\psi$ & $\JpsiGammaRelPm$ & \JpsiDesign & 0.003 \\
+$\Upsilon$ & $\UpsGammaRelPm$ & \UpsDesign & 0.0006 \\
+$Z$ & $\ZGammaRelPm$ & \ZDesign & 2.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The identification level decides what can be seen. From Loose to Tight the number of opposite-charge pairs falls by a
-factor of \AtlasPairsRatio, while \ZKeepTight\% of the $Z$ signal is kept. The $J/\psi$ grows from \JpsiSignifLoose{} to
-\JpsiSignif{} standard deviations and the $\Upsilon$ from \UpsSignifLoose{} to \UpsSignif. The $Z$ already dominates
-its background in the Loose selection, and it gains less: its significance is about the same in the Medium and Tight
-selections (\ZSignifMedium{} and \ZSignif), where fewer signal pairs are lost than background is removed. The best
-selection depends on the ratio of signal to background~\cite{atlasel}. The Lorentzian is the simplest
-description of a resonance and not a complete one: it has no resolution core and no radiative tail, which is why
-$\chi^2/\nu$ reaches \ZChiNu{} for the $Z$ and its $p$-value, $\ZP$, is essentially zero. With
-\ZNsig{} signal pairs the statistical uncertainty of each bin is small, so even this small difference in shape is many
-times larger than it; the same holds for the Medium and Loose selections ($p=\ZPMedium$ and $\ZPLoose$). A $p$-value
-this small rejects the shape of the model, not the measured mass: the centre of the peak is still well defined, and the
-factor $\sqrt{\chi^2/\nu}$ enlarges its uncertainty accordingly. The fit of the $\Upsilon$ peak ($p=\UpsP$) is poor for
-another reason: one Lorentzian is fitted to three unresolved states. The poor Loose $J/\psi$ fit ($p=\JpsiPLoose$) comes
-from the background, which a single exponential does not follow under the large Loose continuum. The analysis could be improved by a line shape that includes both, and by
-calibrating the electron energy scale on the $Z$ peak before measuring the two lighter masses, as ATLAS does for its
-own measurements~\cite{atlascalib}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/pion_fits.pdf}
+\caption{The peak of the simulated $\pi^0$ sample (events within 1.5\,keV of the mass, 46\,eV bins) with (a)~a Gaussian fit
+and \new{(b)~the shape expected from rounding, which has no free parameters}. The lower panels show the residuals in units of the Poisson
+uncertainty of each bin.}
+\label{fig:pifits}
+\end{figure*}
+
+\para{Lifetime of the $Z$}The fitted width of the $Z$ is \ZGammaPDGRatio{} times larger \new{than the natural one}. It gives only
+an upper bound on the natural width and a lower bound on the mean life, $\tau_Z=\hbar/\Gamma_Z>\ZTauLimit\times10^{-25}$\,s
+\new{(from $\Gamma_3$ plus one standard deviation)}, consistent with the world average of $2.6\times10^{-25}$\,s.
+\new{Measuring $\Gamma_Z$ itself would require a resolution that is known independently of the $Z$ peak.}
+
+\para{Line shape}\new{The two-step fit of the $Z$ is rejected because a Breit--Wigner alone is not a complete description of a measured peak.} With \ZNsig{} signal pairs the statistical uncertainty of each bin is small, so even a small
+difference in shape is many times larger than it. The low $p$-value rejects the shape of the model, not \new{the existence of the peak}.
+
+% =====================================================================================
+\section{Conclusions}\label{sec:concl}
+
+
+\begin{newtext}
+We used the invariant mass to reconstruct unstable particles in a simulated and in a recorded dataset.
+
+In the simulated decays $\pi^0\to\gamma\gamma$ we recovered the pion mass used in the simulation, 134.98\,MeV, with a result of $\PiMass\pm\PiMassErr$\,MeV. The peak is fully explained by the rounding of the stored values, so the
+lifetime of the pion cannot be measured from it.
+
+In the ATLAS data we observed three peaks in the mass spectrum of electron--positron pairs, at $\JpsiMass\pm\JpsiMassErr$, $\UpsMass\pm\UpsMassErr$ and
+$\ZresMassPm$\,GeV, and identified them with the $J/\psi$, the $\Upsilon$ states and the $Z$ boson. The second peak probably contains more than one $\Upsilon$ state. The $J/\psi$ and $Z$ masses are slightly less than 1\% too
+low, by an amount that depends on the $\eta$ of the electrons and is largest for the $Z$ in the transition region between the barrel and the end-caps. This points to the measurement of the electron energies. The widths of the $J/\psi$ and $\Upsilon$
+peaks are set by the detector. Only for the $Z$ is the natural width of similar size, and only a fit that includes both describes the peak. The next step would be to calibrate the electron energies as a function of $\eta$ and energy, and then to measure the masses again.
+\end{newtext}
 
 % =====================================================================================
 \appendix
 
 \section{Line shape of the pion peak}\label{app:pion}
 
-Figure~\ref{fig:pifits} shows two fits to the peak of Part~1, all made to the histogram of Fig.~\ref{fig:pion} with a
-$\chi^2$ like Eq.~\eqref{eq:chi2}, with the centre, the number of events and one width parameter free. Bins with fewer than
-five events are left out, and as in Part~2 the uncertainties are scaled by $\sqrt{\chi^2/\nu}$ when it exceeds one.
-
-\para{Gaussian}The fit gives $\sigma=\PiGaussSigma\pm\PiGaussSigmaErr$\,eV and a centre of
+\begin{newtext}
+Figure~\ref{fig:pifits} compares the peak of Part~1 with two shapes. The first is a Gaussian, fitted to the histogram with a
+$\chi^2$ like Eq.~\eqref{eq:chi2}, with the centre, the number of events and the width free. Bins with fewer than
+five events are left out, and as in Part~2 the uncertainties are scaled by $\sqrt{\chi^2/\nu}$. The fit gives $\sigma=\PiGaussSigma\pm\PiGaussSigmaErr$\,eV and a centre of
 $\PiGaussCentre\pm\PiGaussCentreErr$\,MeV, but $\chi^2/\nu=\PiGaussChiNu$ ($\nu=\PiGaussDof$, $p=\PiGaussP$). The residuals show why:
-the data have a narrower core and wider tails than any single Gaussian, as expected when the events have
-different uncertainties $\sigma_i$.
+the data have a narrower core and wider tails than any single Gaussian.
 
-\para{Lorentzian}The Lorentzian of Eq.~\eqref{eq:bw}, used for the resonances of Part~2, gives a full width of
-$\Gamma=\PiLorGamma\pm\PiLorGammaErr$\,eV and a centre of $\PiLorCentre\pm\PiLorCentreErr$\,MeV, with
-$\chi^2/\nu=\PiLorChiNu$ ($p=\PiLorP$). It fails the other way: its tails are far too wide. Its width is not a natural width; it \new{describes
-the spread of the measured masses with a function of the wrong shape}.
-
-Both $p$-values are essentially zero. Neither function is the true shape of the peak, and with $10^4$ events the
-statistical uncertainty of each bin is so small that this difference in shape is many times larger than it. The mass of
-Part~1 does not rely on these fits: it is the weighted mean of Eq.~\eqref{eq:wmean}.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.94\textwidth]{figures/pion_fits.pdf}
-\caption{Fits to the peak of the simulated $\pi^0$ sample (events within 1.5\,keV of the mass, 46\,eV bins): (a)~a Gaussian
-and (b)~a Lorentzian. The lower panels show the residuals in units of the Poisson
-uncertainty of each bin.}
-\label{fig:pifits}
-\end{figure*}
+The second shape is the one expected from rounding, which adds up the different uncertainties of all the events. It has no free parameters and leaves no structure in the residuals ($p=\PiRoundP$). The mass of
+Part~1 does not rely on either shape: it is the weighted mean of Eq.~\eqref{eq:wmean}.
+\end{newtext}
 
 \section{Fits for the Medium and Loose selections}\label{app:levels}
 
@@ -697,7 +1106,7 @@ same format as Table~\ref{tab:fits}.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/atlas_fits_medium.pdf}
+\includegraphics[width=0.88\textwidth]{figures/atlas_fits_medium.pdf}
 \caption{Fits to the mass spectrum of opposite-charge electron pairs for the Medium selection, in the windows (a)~near
 3\,GeV, (b)~near 9.5\,GeV and (c)~near 90\,GeV. Points, lines and shading as in Fig.~\ref{fig:tight}. Compared with the
 Tight selection the peaks contain more pairs but stand on a higher background. The fitted parameters are listed in
@@ -711,7 +1120,7 @@ Table~\ref{tab:medium}.}
 \centering\small
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_s$ & $\chi^2/\nu$ & $\nu$ & $p$ & $Z$ [$\sigma$] \\
+Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_{\rm exc}$ & $\chi^2/\nu$ & $\nu$ & $p$ & $\mathcal Z$ [$\sigma$] \\
 \midrule
 \csname @@input\endcsname generated/part2_table_medium.tex
 \bottomrule
@@ -721,22 +1130,31 @@ Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_s$ & $\chi^2/\nu$ & $\nu$ & $p$ & $Z$ [
 
 
 
+
+
+
+% =====================================================================================
+% References: BibTeX, as in the writing guide (Sec. 1.3). The entries are in references.bib;
+% higgsrefs.bst prints them in the notation of the ATLAS Higgs-discovery paper,
+% Authors, Title, Journal vol (year) page. (For the standard APS style instead,
+% replace higgsrefs by apsrev4-2.)
+\bibliographystyle{higgsrefs}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/atlas_fits_loose.pdf}
+\includegraphics[width=0.88\textwidth]{figures/atlas_fits_loose.pdf}
 \caption{Same as Fig.~\ref{fig:medium}, for the Loose selection. The vertical axes of panels (a) and (b) do not start at
-zero: the two low-mass peaks are small excesses over a large background (\JpsiSignifLoose{} and \UpsSignifLoose{} standard
-deviations). The fitted parameters are listed in Table~\ref{tab:loose}.}
+zero: the two low-mass peaks are small excesses over a large background\new{, and in (a) the background is overestimated above the peak}. The fitted parameters are listed in Table~\ref{tab:loose}.}
 \label{fig:loose}
 
 \vspace{10pt}
 \makeatletter\def\@captype{table}\makeatother
-\caption{Fit results for the Loose selection (Fig.~\ref{fig:loose}); columns as in Table~\ref{tab:fits}.}
+\caption{Fit results for the Loose selection (Fig.~\ref{fig:loose}); columns as in Table~\ref{tab:fits}. \new{No significance is given for the $J/\psi$, whose fit is
+not reliable.}}
 \label{tab:loose}
 \centering\small
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_s$ & $\chi^2/\nu$ & $\nu$ & $p$ & $Z$ [$\sigma$] \\
+Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_{\rm exc}$ & $\chi^2/\nu$ & $\nu$ & $p$ & $\mathcal Z$ [$\sigma$] \\
 \midrule
 \csname @@input\endcsname generated/part2_table_loose.tex
 \bottomrule
@@ -744,15 +1162,8 @@ Peak & $m_0$ [GeV] & $\Gamma$ [GeV] & $N_s$ & $\chi^2/\nu$ & $\nu$ & $p$ & $Z$ [
 
 \end{figure*}
 
-
-
-% =====================================================================================
 \clearpage
-% References: BibTeX, as in the writing guide (Sec. 1.3). The entries are in references.bib;
-% higgsrefs.bst prints them in the notation of the ATLAS Higgs-discovery paper,
-% Authors, Title, Journal vol (year) page. (For the standard APS style instead,
-% replace higgsrefs by apsrev4-2.)
-\bibliographystyle{higgsrefs}
+
 \bibliography{references}
 
 \end{document}

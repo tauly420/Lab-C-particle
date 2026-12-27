@@ -2,7 +2,8 @@
 labtools.py -- small helpers shared by the Lab C analysis scripts.
 
     paths            where the data, figures, LaTeX macros and logs live
-    RESONANCES       world averages (PDG 2024) used only for starting values and comparison
+    RESONANCES       world averages (PDG 2024) used only for comparison and for the known widths and spacings,
+                     never in the two-step fits
     fmt, fmt_pm      numbers rounded the way a person would write them in a paper
     TexMacros        collects \\newcommand definitions and writes them to a .tex file
     plotting         one common style and one save function for every figure
@@ -41,7 +42,9 @@ HBAR_EV_S = 6.582119569e-16          # reduced Planck constant [eV s]
 RESONANCES = {
     "Jpsi": dict(mass=3.096900, mass_err=0.000006, width=92.6e-6, label=r"$J/\psi$"),
     "Upsilon": dict(mass=9.46040, mass_err=0.00010, width=54.0e-6, label=r"$\Upsilon(1S)$"),
-    "Z": dict(mass=91.1880, mass_err=0.0020, width=2.4955, label=r"$Z$"),
+    # fixed_width: the same Z mass for a Breit-Wigner of constant width, as fitted here;
+    # it is lower than the listed one by Gamma^2 / (2 m) = 0.034 GeV
+    "Z": dict(mass=91.1880, fixed_width=91.1539, mass_err=0.0020, width=2.4955, label=r"$Z$"),
 }
 PION_MASS_MEV = 134.9768             # world average [MeV]
 PION_MASS_ERR_MEV = 0.0005
@@ -63,6 +66,11 @@ def fmt(x: float, d: int = 0) -> str:
     if s.startswith("-") and float(s) == 0:
         s = s[1:]
     return s
+
+
+def fmt_int(n: int) -> str:
+    """Integer with a thin space between groups of three digits, for LaTeX."""
+    return f"{int(n):,}".replace(",", "\\,") if n >= 10000 else str(int(n))
 
 
 def pdg_sig(err: float) -> int:

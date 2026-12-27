@@ -7,7 +7,7 @@ Draws one real event of data/Pions.txt (EVENT_INDEX below) twice:
         used to reconstruct the invariant mass
 
 Input   data/Pions.txt
-Output  overleaf/figures/pion_geometry.pdf   (Fig. 1 of the paper)
+Output  overleaf/figures/pion_geometry.pdf   (Fig. 3 of the paper)
 
 Run:  python code/part1_decay_diagram.py
 """
@@ -63,10 +63,10 @@ def main() -> None:
     ax.scatter(*vertex, s=30, color=C_PI)
     ax.scatter(*hit1, s=40, color=C_G1, marker="X")
     ax.scatter(*hit2, s=40, color=C_G2, marker="X")
-    ax.text(*(vertex + [2.5, 0, 1.5]), r"$\pi^0\to\gamma\gamma$ at $(0,0,Z)$", fontsize=7.5)
-    ax.text(*(hit1 + [1, -1, 1.5]), r"hit 1: $(x_1,y_1,0)$, $E_1$", color=C_G1, fontsize=7.5)
-    ax.text(*(hit2 + [-2, 1, 3.0]), r"hit 2: $(x_2,y_2,0)$, $E_2$", color=C_G2, fontsize=7.5)
-    ax.text(0.6, 0.6, Z / 2, rf"$Z={Z:.0f}$ cm", fontsize=7.5)
+    ax.text(*(vertex + [2.5, 0, 1.5]), r"$\pi^0\to\gamma\gamma$ at $(0,0,h)$", fontsize=7.5)
+    ax.text(*(hit1 + [1.5, 0, -0.6]), "hit 1", color=C_G1, fontsize=8)
+    ax.text(*(hit2 + [1.5, 0, 0.0]), "hit 2", color=C_G2, fontsize=8)
+    ax.text(-0.8, 0, Z / 2, rf"$h={Z:.0f}$ cm", fontsize=7.5, ha="right")
     ax.set_xlabel("x [cm]", labelpad=-1)
     ax.set_ylabel("y [cm]", labelpad=-1)
     ax.set_zlabel("z [cm]", labelpad=-4)
@@ -97,7 +97,7 @@ def main() -> None:
     ax2.text(0.0, -0.50, r"$\theta_{12}$", ha="center", fontsize=9)
     ax2.plot([-1.35, 1.35], [-1.32, -1.32], color=C_PLANE, lw=3.5, zorder=0)
     ax2.text(1.6, -1.25, "detector plane", ha="right", color="#5b6672", fontsize=7)
-    box = (r"$\hat r_i=(x_i,\,y_i,\,-Z)\,/\,L_i$" "\n"
+    box = (r"$\hat r_i=(x_i,\,y_i,\,-h)\,/\,L_i$" "\n"
            r"$\cos\theta_{12}=\hat r_1\cdot\hat r_2$" "\n"
            r"$m_{\gamma\gamma}^2=2E_1E_2\,(1-\cos\theta_{12})$" "\n\n"
            f"this event:  $E_1$ = {E1:.1f} MeV,\n$E_2$ = {E2:.1f} MeV, "
