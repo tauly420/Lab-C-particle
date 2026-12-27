@@ -18,9 +18,9 @@ WHAT THE SCRIPT DOES (the step numbers appear in the printed log)
        x1, y1, x2, y2 (Eqs. 23-24 of the paper). Checked by re-rounding all
        inputs 200 times with random errors.
     4. the mass: weighted mean of the events (estimators compared in Table IV)
-    5. the width of the peak and where it comes from (Table V, Fig. 3)
+    5. the width of the peak and where it comes from (Fig. 4)
     6. nearly collinear photons: how their uncertainty behaves as the opening
-       angle goes to zero, and whether leaving them out changes the result (Fig. 4)
+       angle goes to zero, and whether leaving them out changes the result (Fig. 5)
     7. a Gaussian fit, the shape expected from rounding, and a test for a natural
        width: are there events beyond the largest possible rounding error? (Appendix)
     8. write the figures and the LaTeX macros
@@ -256,32 +256,23 @@ def plot_collinear(scan):
     lt.save_figure(fig, "pion_collinear")
 
 
-def plot_fits(gfit, expected):
-    """The peak with a Gaussian fit (a) and with the shape expected from rounding (b), residuals underneath."""
+def plot_fits(gfit):
+    """The peak with a Gaussian fit, residuals underneath."""
     C = lt.COLORS
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 3.4), height_ratios=[3, 1], sharex=True, sharey="row",
-                             layout="constrained")
+    fig, (ax, rax) = plt.subplots(2, 1, figsize=(3.4, 2.9), height_ratios=[3, 1], sharex=True, layout="constrained")
     c, n, use = gfit["centres"], gfit["counts"], gfit["use"]
-    for col, name in enumerate(("Gaussian fit", "Expected from rounding")):
-        ax, rax = axes[0, col], axes[1, col]
-        ax.errorbar(c, n, yerr=np.sqrt(n), fmt="o", ms=2, lw=0.6, color=C["data"], label="simulated events")
-        if col == 0:
-            xx = np.linspace(-ZOOM, ZOOM, 2000)
-            ax.plot(xx, gfit["model"](xx, *gfit["par"]), color=C["fit"], lw=1.2, label="fit")
-            resid, note = gfit["resid"], rf"$\chi^2/\nu = {gfit['chi2'] / gfit['dof']:.2f}$"
-        else:
-            ax.stairs(expected, gfit["edges"], color=C["second"], lw=1.2, baseline=None, label="no free parameters")
-            resid = (n - expected) / np.sqrt(expected)
-            note = rf"$\chi^2 = {np.sum(resid[use] ** 2):.0f}$ for {use.sum()} bins"
-        ax.text(0.03, 0.66, note, transform=ax.transAxes, ha="left", va="top", fontsize=6.5)
-        ax.set_title(f"({'ab'[col]}) {name}")
-        ax.legend(loc="upper left", fontsize=6.3, frameon=False)
-        rax.axhline(0, color=C["grey"], lw=0.6)
-        rax.plot(c[use], resid[use], "o", ms=2, color=C["data"])
-        rax.set_xlabel(r"$m_{\gamma\gamma}-m_0$ [eV]")
-        rax.set_xlim(-ZOOM, ZOOM)
-    axes[0, 0].set_ylabel(f"events / {gfit['bw']:.0f} eV")
-    axes[1, 0].set_ylabel("residual\n" r"[$\sigma$]")
+    ax.errorbar(c, n, yerr=np.sqrt(n), fmt="o", ms=2, lw=0.6, color=C["data"], label="simulated events")
+    xx = np.linspace(-ZOOM, ZOOM, 2000)
+    ax.plot(xx, gfit["model"](xx, *gfit["par"]), color=C["fit"], lw=1.2, label="Gaussian fit")
+    ax.text(0.03, 0.72, rf"$\chi^2/\nu = {gfit['chi2'] / gfit['dof']:.2f}$", transform=ax.transAxes, ha="left", va="top", fontsize=6.5)
+    ax.set_title(r"Gaussian fit to the $\pi^0$ peak")
+    ax.legend(loc="upper left", fontsize=6.3, frameon=False)
+    ax.set_ylabel(f"events / {gfit['bw']:.0f} eV")
+    rax.axhline(0, color=C["grey"], lw=0.6)
+    rax.plot(c[use], gfit["resid"][use], "o", ms=2, color=C["data"])
+    rax.set_xlabel(r"$m_{\gamma\gamma}-m_0$ [eV]")
+    rax.set_ylabel("residual\n" r"[$\sigma$]")
+    rax.set_xlim(-ZOOM, ZOOM)
     lt.save_figure(fig, "pion_fits")
 
 
@@ -384,7 +375,7 @@ def main() -> None:
         f"decay length there {kin['energy'].max() / 134.98e6 * 25.3e-9:.0f} m")
     plot_peak(dev, gfit, expected)
     plot_collinear(scan)
-    plot_fits(gfit, expected)
+    plot_fits(gfit)
 
     # ---- step 8: macros
     tex = lt.TexMacros("Part 1 (simulated pi0 -> gamma gamma): numbers quoted in the paper.\n"

@@ -40,7 +40,7 @@ def main() -> None:
     for part, colour, name in ((BARREL, C["light"], "barrel"), (ENDCAP, C["fit"], "end-cap")):
         z, r = part["z"], part["r"]
         ax.add_patch(Rectangle((z[0], r[0]), z[1] - z[0], r[1] - r[0], fc=colour, ec=C["ref"], lw=0.6, alpha=0.6))
-        ax.text(1.0 if name == "barrel" else 0.5 * sum(z), 0.5 * sum(r) if name == "barrel" else 1.12, name,
+        ax.text(2.35 if name == "barrel" else 0.5 * sum(z), 1.8 if name == "barrel" else 1.12, name,
                 ha="center", va="center", rotation=0 if name == "barrel" else 90, fontsize=7.5)
     for eta in (0.0, 0.7) + EDGES + (2.5,):
         z, r = end_point(eta)
@@ -49,7 +49,7 @@ def main() -> None:
         top = r == R_MAX
         ax.annotate(rf"$\eta={eta:g}$" if eta in (0.0,) else f"{eta:g}", (z, r), xytext=(0, 2) if top else (2, 0),
                     textcoords="offset points", ha="center" if top else "left", va="bottom" if top else "center", fontsize=7)
-    ax.annotate("transition", (2.45, 1.24), xytext=(1.15, 0.92), fontsize=7.5, ha="center", va="center",
+    ax.annotate("transition", (1.9, 0.97), xytext=(2.75, 0.17), fontsize=7.5, ha="center", va="center",
                 arrowprops=dict(arrowstyle="-", lw=0.5, color=C["ref"], shrinkB=0))
     ax.plot(0, 0, "o", ms=3.5, color=C["ref"], clip_on=False, zorder=5)
     ax.set_xlim(0, Z_MAX)

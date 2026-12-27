@@ -91,6 +91,7 @@ FITS = {
 }
 PSI2S_REGION = (3.5, 3.85)           # where the psi(2S) is expected (world average 3.686 GeV)
 UPSILON_SPACING = (0.5630, 0.8947)   # m(2S) - m(1S), m(3S) - m(1S): world averages, GeV
+CONTINUUM = {"Before": (12, 15), "Max": (20, 30)}      # the continuum before and at its broad maximum [GeV]
 MACRO_NAME = {"Jpsi": "Jpsi", "Upsilon": "Ups", "Z": "Z"}     # prefix of the LaTeX macros
 TEX_LABEL = {"Jpsi": r"$J/\psi$", "Upsilon": r"$\Upsilon$", "Z": r"$Z$"}
 
@@ -456,7 +457,10 @@ def z_resolution_fit(f: dict, gamma: float | None = None, power: float = CB_POWE
         par, err, dev = likelihood_fit(f["counts"], lambda q: background(c, q[-2], q[-1], 90.0) + q[3] * f["bin"] * np.interp(c, t, shape(q)),
                                        start + [v["a"], v["b"]], lo + [0, -1], hi + [1e3, 1])
         r = (c > f["signal"][0]) & (c < f["signal"][1])
+        tail = f["counts"] - background(c, par[-2], par[-1], 90.0)      # pairs of the Z peak in the sidebands
+        sides = [c < f["signal"][0], c > f["signal"][1]]
         return dict(m0=float(par[0]), err=err, chi2=dev, dof=len(c) - len(par),
+                    tail=[100 * float(tail[k].sum() / f["counts"][k].sum()) for k in sides],
                     change=100 * (float((f["counts"] - background(c, par[-2], par[-1], 90.0))[r].sum()) / f["excess"] - 1))
     g = fit_on_background(f, lambda c, q: q[3] * f["bin"] * np.interp(c, t, shape(q)), start, lo, hi,
                           region or SHAPE_REGION["Z"])
@@ -603,6 +607,19 @@ def jpsi_fixed_resolution(f: dict, alpha: float) -> dict:
 
 
 ETA_BINS = (0.0, 0.4, 0.7, 1.0, 1.37, 1.52, 1.8, 2.1, 2.5)      # |eta| of the electron further from the centre
+
+
+def continuum_shape(el, pairs) -> dict[str, tuple]:
+    """Tight pairs per GeV in the mass ranges CONTINUUM (opposite charge, same charge). The log also gets the larger pT of
+    the two electrons at 12-60 GeV, where the thresholds of a trigger would show as steps."""
+    os, ss = select(pairs, "Tight"), select(pairs, "Tight", False)
+    out = {k: tuple(float(((m > a) & (m < b)).sum() / (b - a)) for m in (os, ss)) for k, (a, b) in CONTINUUM.items()}
+    keep = (pairs["level"] >= 3) & (pairs["mass"] > 12) & (pairs["mass"] < 60)
+    edges = np.arange(8, 42, 2)
+    top = np.histogram(np.maximum(el["pt"][pairs["i"]], el["pt"][pairs["j"]])[keep], edges)[0]
+    log(f"[9] Tight pairs per GeV (opposite, same charge): {out}")
+    log("[9] larger pT at 12-60 GeV: " + ", ".join(f"{a}-{a + 2} GeV: {n}" for a, n in zip(edges, top)))
+    return out
 
 
 def eta_scan(el, pairs) -> list[dict]:
@@ -902,6 +919,23 @@ def write_results(el, pairs, fits, syst, extra) -> None:
     jcb_err = float(np.hypot(jcb["err"][1], max(abs(x["m0"] - jcb["m0"]) for x in extra["jpsi_cb_alt"])))
     tex.add("ZresSysRange", lt.fmt(extra["zres_syst"]["range"], 2), "largest shift of the Z mass with another fit region [GeV]")
     tex.add("ZjointMass", lt.fmt(extra["zjoint"]["m0"], 2), "Z mass when the background is fitted together with the peak [GeV]")
+    tex.add("ZjointP", lt.fmt_pvalue(lt.fit_pvalue(extra["zjoint"]["chi2"], extra["zjoint"]["dof"])), "p-value of that fit")
+    for tag, v in zip(("Low", "High"), extra["zjoint"]["tail"]):
+        tex.add("ZjointTail" + tag, lt.fmt(v), f"pairs above the background of that fit in the {tag.lower()} sideband [%]")
+    # rough size of the energy scale: the Z mass in the barrel minus that in the end-caps
+    zone = {k: v["Z"] for k, v in extra["split"].items()}
+    scale = abs(zone["Barrel"]["m"] - zone["Endcap"]["m"])
+    tex.add("ZscaleErr", lt.fmt(scale, 1), "difference of the Z mass between the barrel and the end-caps [GeV]")
+    tex.add("ZscaleRel", lt.fmt(100 * scale / compare_mass("Z"), 1), "the same [%]")
+    tex.add("ZscaleRatio", lt.fmt(scale / zres_err), "the same / uncertainty of the Z mass")
+    tex.add("ZscaleNSigma", lt.fmt(abs(extra["zres"]["m0"] - compare_mass("Z")) / np.hypot(zres_err, scale), 1),
+            "Z mass against the world average with that uncertainty [standard deviations]")
+    for name in ("Crack", "Endcap"):
+        tex.add(f"Z{name}Sigma", lt.fmt(abs(zone["Barrel"]["m"] - zone[name]["m"]) / np.hypot(zone["Barrel"]["err"], zone[name]["err"]), 1),
+                f"Z mass, Barrel - {name} [standard deviations]")
+    for tag, (a, b) in CONTINUUM.items():
+        tex.add("Continuum" + tag, lt.fmt(extra["continuum"][tag][0]), f"opposite-charge Tight pairs per GeV at {a}-{b} GeV")
+        tex.add("ContinuumSame" + tag, lt.fmt(extra["continuum"][tag][1]), f"same-charge Tight pairs per GeV at {a}-{b} GeV")
     for key, (a, b) in SHAPE_REGION.items():
         d = 0 if key == "Z" else 1
         tex.add(MACRO_NAME[key] + "ShapeLo", lt.fmt(a, d), "fit with resolution, lower edge [GeV]")
@@ -926,6 +960,9 @@ def write_results(el, pairs, fits, syst, extra) -> None:
     masses = [x["m1"] for x in extra["ups_ratio"]]
     tex.add("UpsRatioLo", lt.fmt(min(masses), 1), "smallest Upsilon(1S) mass for the fixed yield ratios [GeV]")
     tex.add("UpsRatioHi", lt.fmt(max(masses), 1), "largest [GeV]")
+    for tag, v in (("Lo", min(x["p"] for x in extra["ups_ratio"])), ("Hi", max(x["p"] for x in extra["ups_ratio"]))):
+        tex.add("UpsRatioP" + tag, lt.fmt_pvalue(v), "p-value of those fits, " + ("smallest" if tag == "Lo" else "largest"))
+    tex.add("JpsiCbDiffRelAbs", lt.fmt(100 * (1 - jcb["m0"] / lt.RESONANCES["Jpsi"]["mass"]), 1), "J/psi, fit with resolution [%]")
     tex.add("ZresDiffRelAbs", lt.fmt(100 * (1 - extra["zres"]["m0"] / compare_mass("Z")), 1), "Z mass below the world average [%]")
     tex.add("JpsiDiffRelAbs", lt.fmt(100 * (1 - fits[MAIN_LEVEL]["Jpsi"]["value"]["m0"] / lt.RESONANCES["Jpsi"]["mass"]), 1), "J/psi, two-step fit [%]")
     g = extra["split"]["Barrel"]
@@ -1058,6 +1095,7 @@ def main() -> None:
             + (f", Gamma = {g['par'][4]:.2f} +- {g['err'][4]:.2f}" if name == "zfree" else ""))
     g = extra["zjoint"]
     log(f"[6] check, background fitted together with the Z peak: m0 = {g['m0']:.3f} +- {g['err'][0]:.3f} GeV, -2lnL = {g['chi2']:.1f}/{g['dof']}")
+    extra["continuum"] = continuum_shape(el, pairs)
     extra["jpsi_cb"] = narrow_fit(fits["Tight"]["Jpsi"])
     alpha = 0.5 * (extra["jpsi_cb"]["alpha"] + extra["zres"]["par"][2])       # tail of the Upsilon: the mean of the two
     extra["ups_cb"] = narrow_fit(fits["Tight"]["Upsilon"], alpha)
